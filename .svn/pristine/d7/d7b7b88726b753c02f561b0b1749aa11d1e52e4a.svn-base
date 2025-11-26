@@ -1,0 +1,153 @@
+/* Search box styling */
+.search-box {
+  position: relative;
+}
+
+.search-box i {
+  color: #6c757d;
+}
+
+/* Expandable row styling */
+:host ::ng-deep .ngx-datatable.expandable {
+  .datatable-row-detail {
+    height: auto;
+  }
+
+  .datatable-row-detail-template {
+    padding: 0;
+  }
+
+  .details-list {
+    font-size: 0.875rem;
+    color: #495057;
+  }
+
+  .detail-item {
+    display: flex;
+    margin-bottom: 0.5rem;
+    align-items: baseline;
+  }
+
+  .detail-item .label {
+    flex: 0 0 100px;
+    font-weight: 500;
+    color: #6c757d;
+  }
+
+  .detail-item .value {
+    flex: 1;
+    padding-left: 0.5rem;
+  }
+
+  .badge.rounded-pill {
+    padding: 0.35em 0.7em;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .detail-item .badge {
+    font-size: 0.75rem;
+    min-width: 60px;
+    text-align: center;
+  }
+}
+
+/* Barcode pill styling - scoped to asset details modal */
+:host ::ng-deep #assetDetailsModal .barcode-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #e8f5e9;
+  border: 1px solid #4caf50;
+  border-radius: 16px;
+  color: #2e7d32;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+:host ::ng-deep #assetDetailsModal .barcode-pill:hover {
+  background-color: #c8e6c9;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Active barcode styling */
+:host ::ng-deep #assetDetailsModal .barcode-pill.active {
+  background-color: #4caf50;
+  color: white;
+  border-color: #388e3c;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Data Transfer Information section styling */
+/* Data Transfer Information section styling */
+:host ::ng-deep #assetDetailsModal .data-transfer-section {
+  background-color: #f8f9fa;
+  border-radius: 6px; /* Reduced from 8px */
+  padding: 0.75rem; /* Reduced from 1rem */
+  margin-top: 0.75rem; /* Reduced from 1rem */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Softer shadow */
+}
+
+:host ::ng-deep #assetDetailsModal .data-transfer-header {
+  color: #0d6efd;
+  font-size: 0.95rem; /* Reduced from 1.1rem */
+  margin-bottom: 0.75rem; /* Reduced from 1rem */
+  display: flex;
+  align-items: center;
+  gap: 0.4rem; /* Reduced from 0.5rem */
+}
+
+:host ::ng-deep #assetDetailsModal .data-transfer-header i {
+  font-size: 0.9rem; /* Ensure icon scales with header */
+}
+
+:host ::ng-deep #assetDetailsModal .data-transfer-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(200px, 1fr)
+  ); /* Reduced min width from 250px */
+  gap: 1rem; /* Reduced from 1.5rem */
+}
+
+:host ::ng-deep #assetDetailsModal .transfer-stats {
+  background: white;
+  padding: 0.75rem; /* Reduced from 1rem */
+  border-radius: 4px; /* Reduced from 6px */
+  border: 1px solid #dee2e6;
+}
+
+:host ::ng-deep #assetDetailsModal .transfer-stats .label {
+  color: #6c757d;
+  font-size: 0.75rem; /* Reduced from 0.875rem */
+  margin-bottom: 0.2rem; /* Reduced from 0.25rem */
+}
+
+:host ::ng-deep #assetDetailsModal .transfer-stats .value {
+  font-size: 1rem; /* Reduced from 1.25rem */
+  font-weight: 600;
+  color: #212529;
+}
+
+:host ::ng-deep #assetDetailsModal .transfer-stats .timestamp {
+  font-size: 0.75rem; /* Reduced from 0.875rem */
+}
+
+:host ::ng-deep #assetDetailsModal .badge-count {
+  min-width: 30px; /* Reduced from 40px */
+  font-size: 0.85rem; /* Reduced from 1rem */
+  padding: 0.2rem 0.4rem; /* Reduced from 0.25rem 0.5rem */
+}
+
+:host ::ng-deep #assetDetailsModal .badge-today {
+  background-color: #198754;
+}
+
+:host ::ng-deep #assetDetailsModal .badge-total {
+  background-color: #0dcaf0;
+}
+
+h3 {
+  color: #01af9f;
+  font-weight: 600;
+}

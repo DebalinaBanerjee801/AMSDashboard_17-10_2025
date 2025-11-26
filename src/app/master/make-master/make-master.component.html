@@ -1,0 +1,150 @@
+<!-- Manage User Page -->
+<div class="page-wrapper">
+    <div class="page-body">
+        <div class="container-xl">
+            <h4 class="mb-2 d-flex justify-content-center">
+                <span>Add Make</span>
+            </h4>
+            <div class="row row-deck row-cards">
+                <div class="col-12">
+                    <div class="w-100">
+                        <div class="card card_bottom">
+                            <div class="card-body d-flex justify-content-center">
+                                <div class="w-100">
+                                    <div class="row">
+                                        <div class="mb-3 col-xl-6">
+                                            <label class="form-label">Service Type</label>
+                                            <select [(ngModel)]="serviceTypeSelect" class="form-select">
+                                                <option *ngFor="let s of serviceTypes" [ngValue]="s.serviceTypeName">
+                                                    {{ s.serviceTypeName }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3 col-xl-6">
+                                            <label class="form-label">Device Type</label>
+                                            <select [(ngModel)]="deviceTypeSelect" class="form-select">
+                                                <option *ngFor="let d of deviceTypes" [ngValue]="d.deviceTypeName">
+                                                    {{ d.deviceTypeName }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3 col-xl-6">
+                                            <label class="form-label">Make Name</label>
+                                            <input type="text" class="form-control" [(ngModel)]="makeName">
+                                        </div>
+                                            <div class="col-xl-6 text-end mt-4">
+                                                <button type="button" class="btn btn-info btn-md" (click)="hanldeOnSubmit()">
+                                                    Submit
+                                                </button>
+                                            </div>
+                                    </div>
+                                
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card_top mt-4 mb-4">
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="d-flex align-items-center">
+                                            <label class="me-2 mb-0" for="Entries"></label>
+                                            <select class="form-select w-auto" [(ngModel)]="limit" name="Entries">
+                                                <option *ngFor="let n of [5,10,20,50,100]" [value]="n">{{n}}</option>
+                                            </select>
+                                        </div>
+
+                                        <span class="input-group-text input-group-text-sm"><i class="fa fa-search"></i>
+                                            <input type="text" class="form-control-sm mx-2" placeholder="Search..."
+                                                (input)="updateFilter($event)" />
+                                        </span>
+
+                                    </div>
+
+                                    <ngx-datatable class="table table-striped bootstrap text-center"
+                                        [rows]="filteredList" [columnMode]="'force'" [headerHeight]="50"
+                                        [footerHeight]="50" [rowHeight]="'auto'" [limit]="limit">
+
+                                        <ngx-datatable-column name="Sl" [width]="50" headerClass="text-center"
+                                            cellClass="text-center">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex"
+                                                ngx-datatable-cell-template>
+                                                {{ rowIndex + 1 }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+
+                                        <ngx-datatable-column name="Service Type" prop="serviceType"
+                                            headerClass="text-center" cellClass="text-center"></ngx-datatable-column>
+
+                                            <ngx-datatable-column name="Device Type" prop="deviceType"
+                                            headerClass="text-center" cellClass="text-center"></ngx-datatable-column>
+
+                                            <ngx-datatable-column name="Make Name" prop="makeName"
+                                            headerClass="text-center" cellClass="text-center"></ngx-datatable-column>
+
+                                        <ngx-datatable-column name="Actions" [sortable]="false" [width]="150"
+                                            headerClass="text-center" cellClass="text-center">
+                                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                                <i class="fa-regular fa-pen-to-square mx-2 pointer"
+                                                    style="color:#12057c;font-size:15px;" data-bs-toggle="modal"
+                                                    data-bs-target="#exampleModal" title="Edit"
+                                                    (click)="onEditRow(row.id)"></i>
+                                                <!-- <i class="fa-solid fa-trash mx-2 pointer"
+                                                    style="color:#ba0505;font-size:15px;" title="Delete"
+                                                    (click)="onDeleteRow(row.id)"></i> -->
+                                            </ng-template>
+                                        </ngx-datatable-column>
+
+                                    </ngx-datatable>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModal" aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Edit</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <div class="mb-3">
+                        <label class="form-label">Service Type</label>
+                        <select [(ngModel)]="serviceTypeSelectEdit" class="form-select">
+                            <option *ngFor="let s of serviceTypes" [ngValue]="s.serviceTypeName">
+                                {{ s.serviceTypeName }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Device Type</label>
+                        <select [(ngModel)]="deviceTypeSelectEdit" class="form-select">
+                            <option *ngFor="let d of deviceTypes" [ngValue]="d.deviceTypeName">
+                                {{ d.deviceTypeName }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Make Name</label>
+                        <input type="text" class="form-control" [(ngModel)]="makeNameEdit">
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-info" (click)="hanldeOnUpdate()">Update</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,229 @@
+<div class="page-wrapper">
+    <div class="page-body">
+        <div class="container-xl">
+            <h2 class="page-title mb-3 px-3 fs-3">
+                <span>Add API & Test-Id</span>
+            </h2>
+            <div class="row row-deck row-cards">
+                <div class="col-12">
+                    <form class="w-100">
+                        <div class="card card_bottom">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-xl-3 mb-3">
+                                        <label for="District" class="form-label">District(s): </label>
+                                        <div class="custom-ng-select-wrapper">
+                                            <ng-select [items]="districts" name="districtId" bindLabel="districtName"
+                                                [(ngModel)]="selectedInput.districtSelected" [multiple]="false"
+                                                (change)="FilterHospitals()">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label for="HospitalType" class="form-label">Hospital Type: </label>
+                                        <div class="custom-ng-select-wrapper">
+                                            <ng-select [items]="hospitalTypes" name="HospitalType" bindLabel="typeName"
+                                                [(ngModel)]="selectedInput.hospitalTypeSelected" [multiple]="false"
+                                                (change)="FilterHospitals()">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label for="Hospital" class="form-label">Hospital(s): </label>
+                                        <div class="custom-ng-select-wrapper">
+                                            <ng-select [items]="hospitalMast" name="Hospital" bindLabel="hospitalName"
+                                                [(ngModel)]="selectedInput.hospitalsSelected" [multiple]="false"
+                                                (change)="SetHospitalCodes()">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label for="HospitalCode" class="form-label">Hospital Code: </label>
+                                        <input type="text" class="form-control" name="HospitalCode"
+                                            [(ngModel)]="selectedInput.hospitalsCodeSelected" readonly />
+                                    </div>
+                                    <div class="col-xl-6 mb-3">
+                                        <label for="ApiText" class="form-label">API Path: </label>
+                                        <textarea name="ApiText" class="form-control" rows="2"
+                                            [(ngModel)]="selectedInput.apiPath"></textarea>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label for="DocFile" class="form-label">File: </label>
+                                        <input name="DocFile" type="file" class="form-control custom-file-input"
+                                            (change)="onFileChange($event)" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xl-12 text-end mt-3">
+                                        <button class="btn btn-info btn-md" (click)="handleOnSubmit()">
+                                            Submit
+
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card_top mt-4 mb-4">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mx-3 mb-3 border-bottom ">
+                                    <h3 class="card-title pb-2 fw-bold">List View</h3>
+                                    <!-- <div class="row">
+                                        <div class="col-xl-5 mb-3">
+                                            <input type="date" class="form-control-sm" [(ngModel)]="fromDateFilter"
+                                                name="FromDate">
+                                        </div>
+                                        <div class="col-xl-5 mb-3">
+                                            <input type="date" class="form-control-sm" [(ngModel)]="toDateFilter"
+                                                name="FromDate">
+                                        </div>
+                                        <div class="col-xl-2 mb-3">
+                                            <button class="btn btn-info btn-sm"
+                                                (click)="FilterRecordDateWise()">Filter</button>
+                                        </div>
+                                    </div> -->
+                                </div>
+
+                                <div class="table-responsive">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="d-flex align-items-center">
+                                            <label for="entries" class="me-2 mb-0"></label>
+                                            <select class="form-select form-select-sm w-auto" [(ngModel)]="limit"
+                                                name="entries">
+                                                <option *ngFor="let n of [5,10,20,50,100]" [value]="n">{{n}}</option>
+                                            </select>
+                                        </div>
+
+                                        <span class="input-group-text input-group-text-sm" for="search"><i
+                                                class="fa fa-search"></i>
+                                            <input type="text" class="form-control-sm mx-2" placeholder="Search..."
+                                                name="search" (input)="updateFilter($event)" />
+                                        </span>
+                                    </div>
+
+                                    <!-- ngx-datatable -->
+                                    <ngx-datatable class="table table-striped bootstrap text-center"
+                                        [rows]="filteredList" [columnMode]="'force'" [headerHeight]="50"
+                                        [footerHeight]="40" [rowHeight]="'auto'" [limit]="limit">
+
+                                        <ngx-datatable-column name="Sl" [width]="50"
+                                            headerClass="text-center" cellClass="text-center">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex"
+                                                ngx-datatable-cell-template>
+                                                {{ rowIndex + 1 }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+
+                                        <ngx-datatable-column name="Hospital Name" prop="hospitalName"
+                                            headerClass="text-center"
+                                            cellClass="text-center"></ngx-datatable-column>
+                                        <ngx-datatable-column name="Hospital Code" prop="hospitalCode"
+                                            headerClass="text-center"
+                                            cellClass="text-center"></ngx-datatable-column>
+
+                                        <ngx-datatable-column name="API Path Text" prop="apiPath"
+                                            headerClass="text-center"
+                                            cellClass="text-center"></ngx-datatable-column>
+
+                                        <ngx-datatable-column name="Document" [width]="150" [sortable]="false"
+                                            headerClass="text-center" cellClass="text-center">
+
+                                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                                <a [href]="getDownloadUrl(row.id)" target="_blank" *ngIf="row.id">
+                                                    <span class="text-center">
+                                                        <i class="fa fa-download"></i> {{row.fileName}}
+                                                    </span>
+                                                </a>
+                                            </ng-template>
+
+                                        </ngx-datatable-column>
+                                        <ngx-datatable-column name="Actions" [sortable]="false" [width]="150"
+                                            headerClass="text-center" cellClass="text-center">
+                                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                                <i class="fa-regular fa-pen-to-square mx-2 pointer"
+                                                    style="color:#12057c;font-size:15px;" data-bs-toggle="modal"
+                                                    data-bs-target="#apiAndTestModel" (click)="getApiTestIdRow(row.id)"
+                                                    title="Edit"></i>
+                                                <!-- <i class="fa-solid fa-eye mx-2 pointer"
+                                                    style="color:#061df8;font-size:15px;" title="View"></i> -->
+                                                <i class="fa-solid fa-trash mx-2 pointer"
+                                                    style="color:#ba0505;font-size:15px;" title="Delete"
+                                                    (click)="handleOnDelete(row.id)"></i>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+
+                                    </ngx-datatable>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer footer-transparent d-print-none ">
+        <div class="container-xl">
+            <div class="row text-center align-items-center justify-content-center">
+                <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                    <p>Copyright &copy; 2024 <a href=".html" class="link-secondary text-light">WBCADC</a>. All rights
+                        reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="apiAndTestModel" tabindex="-1" aria-labelledby="apiAndTestModelLabel" aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-3 text-center" id="apiAndTestModelLabel">Edit</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="HospitalNameModal" class="col-form-label">Hospital:</label>
+                        <div class="custom-ng-select-wrapper">
+                            <ng-select [items]="hospitalMast" name="Hospital" bindLabel="hospitalName"
+                                [(ngModel)]="editableSelectedInput.hospitalSelected" [multiple]="false"
+                                (change)="setEditHospitalCodes()">
+                            </ng-select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="HospitalCodeModal" class="form-label">Hospital Code: </label>
+                        <input type="text" class="form-control" name="HospitalCodeModal"
+                            [(ngModel)]="editableSelectedInput.hospitalCode" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="ApiTextModal" class="col-form-label">API Path:</label>
+                        <textarea name="ApiTextModal" class="form-control" rows="2"
+                            [(ngModel)]="editableSelectedInput.apiPath"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="docFileLink mb-1">Document</label><br>
+                        <a [href]="getDownloadUrl(editableSelectedInput.id)"target="_blank" *ngIf="editableSelectedInput.id">
+                            <span class="text-center">
+                                <i class="fa fa-download"></i> {{editableSelectedInput.fileName}}
+                            </span>
+                        </a>
+                    </div>
+                    <div class="mb-3">
+                        <label for="DocFileModal" class="form-label">File: </label>
+                        <input name="DocFileModal" type="file" class="form-control custom-file-input-modal"
+                            (change)="onModalFileChange($event)" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-info" (click)="handleOnUpdate()">Update</button>
+            </div>
+        </div>
+    </div>
+</div>

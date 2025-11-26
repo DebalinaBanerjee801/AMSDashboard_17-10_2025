@@ -1,0 +1,33 @@
+.ng-select-header,
+.ng-option-row {
+  background-color: #f8f9fa;
+}
+
+.ng-option-row:hover {
+  background-color: #e9ecef;
+}
+
+.border-end {
+  border-right: 1px solid #dee2e6 !important;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #dee2e6 !important;
+}
+
+::ng-deep .ngx-datatable.bootstrap .datatable-footer {
+  display: block !important;
+  background: rgb(142, 141, 141);
+  border-top: 1px solid #ccc;
+}
+
+::ng-deep datatable-header .datatable-row-center {
+  background: #0c47ba;
+  color: white;
+}
+
+.icon-hover:hover {
+  color: darkred;       /* Change color on hover */
+  transform: scale(1.1); /* Slight zoom effect */
+  transition: all 0.2s ease-in-out;
+}

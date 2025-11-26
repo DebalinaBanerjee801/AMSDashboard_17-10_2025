@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Sree+Krushnadevaraya&display=swap');
+span.disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+*, *:before, *:after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+h2  { font-family: "Sree Krushnadevaraya", serif;
+  font-weight: 400; font-size: 35px;
+  font-style: bold; text-align: center; color: #100185; }
+
+  h3  { font-family: "Sree Krushnadevaraya", serif;
+  font-weight: 400; font-size: 30px;
+  font-style: bold; text-align: center; color: #1f6cc1; }
+
+  h4  { font-family: "Sree Krushnadevaraya", serif;
+  font-weight: 400; font-size: 25px;
+  font-style: bold; text-align: center; color: #303031; }
+
+div.form-item p.formLabel {
+            position: absolute;
+            left: 26px;
+            top: 10px;
+            transition: all .4s ease;
+            color: #bbb;
+        }
+        .formTop {
+            top: -13px !important;
+            left: 26px;
+            background-color: #fefefe;
+            padding: 0 5px;
+            font-size: 14px;
+            color: #58bff6 !important;
+        }
+        
+        input.form-style {
+            color: #8a8a8a;
+            display: block;
+            width: 100%;
+            height: 44px;
+            padding: 5px 5%;
+            border: 1px solid #072894;
+            -moz-border-radius: 27px;
+            -webkit-border-radius: 27px;
+            border-radius: 7px;
+            -moz-background-clip: padding;
+            -webkit-background-clip: padding-box;
+            background-clip: padding-box;
+            background-color: #fff;
+            font-family: 'HelveticaNeue', 'Arial', sans-serif;
+            font-size: 105%;
+            letter-spacing: .8px;
+            text-align: left;
+        }
+        input {
+            transition: all .2s ease;
+        }
+
+input, button {
+  border: none;
+  outline: none;
+  background: none;
+  
+}
+div.form-item .form-style:focus {
+    outline: none;
+    border: 1px solid #58bff6;
+    color: #58bff6;
+    text-align: left;
+}
+.tip {
+  font-size: 20px;
+  margin: 40px auto 50px;
+  text-align: center;
+}
+
+.cont {
+  overflow: hidden;
+  position: relative;
+  /* width: 900px;
+  height: 450px; */
+  margin: 0 auto ;
+
+}
+
+.form {
+  position: relative;
+  width: 100%;
+  height: auto;
+  transition: transform 1.2s ease-in-out;
+ /* padding: 90px 90px 0 90px; */
+}
+
+.cont.s--signup .sub-cont {
+  transform: translate3d(-640px, 0, 0);
+}
+.captcha-refresh img {
+    width: 20px;
+}
+a.captcha-refresh {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* button {
+  display: block;
+  margin: 0 auto;
+  width: 260px;
+  height: 36px;
+  border-radius: 30px;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+} */
+
+.img {
+  overflow: hidden;
+  z-index: 2;
+  position:relative;
+  left: 0;
+  top: 0;
+  width:100%;
+  height: auto;
+  min-height: 340px;
+  background-image: url("../images/sections-3.jpg");
+  background-size: cover;
+}
+
+.img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.img .img__text {
+  position: relative;
+  z-index: 2;
+}
+
+/*.cont.s--signup .img:before {
+  transform: translate3d(640px, 0, 0);
+}
+.img__text {
+  z-index: 2;
+  position: absolute;
+  left: 0;
+  top: 215px;
+  width: 100%;
+  padding: 0 20px;
+  text-align: center;
+  color: #fff;
+  transition: transform 1.2s ease-in-out;
+}
+ .img__text h2 {
+  margin-bottom: 10px;
+  font-weight: normal;
+}
+.img__text p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cont.s--signup .img__text.m--up {
+  transform: translateX(520px);
+}
+.img__text.m--in {
+  transform: translateX(-520px);
+}
+.cont.s--signup .img__text.m--in {
+  transform: translateX(0);
+} */
+.img__btn {
+  overflow: hidden;
+  z-index: 2;
+  position: relative;
+  width: 80%;
+  height: 36px;
+  margin: 0 auto;
+  
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 15px;
+  cursor: pointer;
+}
+.img__btn:after {
+  content: "";
+  z-index: 2;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+/*  border: 2px solid #fff;*/
+  border-radius: 30px;
+}
+.img__btn span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  transition: transform 1.2s;
+}
+.img__btn span.m--in {
+  transform: translateY(-72px);
+}
+.cont.s--signup .img__btn span.m--in {
+  transform: translateY(0);
+}
+.cont.s--signup .img__btn span.m--up {
+  transform: translateY(72px);
+}
+div.form-item {
+  position: relative;
+  display: block;
+  margin-bottom: 8px;
+}
+
+label span {
+  font-size: 12px;
+  color: #cfcfcf;
+  text-transform: uppercase;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding-bottom: 5px;
+  font-size: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  /* text-align: center; */
+}
+
+.forgot-pass {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 12px;
+  color: #cfcfcf;
+}
+
+.submit {
+  margin-top: 40px;
+  margin-bottom: 20px;
+  background: #d4af7a;
+  text-transform: uppercase;
+}
+
+.fb-btn {
+  border: 2px solid #d3dae9;
+  color: #8fa1c7;
+  text-decoration: none;
+}
+
+
+.fb-btn span a{
+  font-weight: bold;
+  color: #000;
+  text-decoration: none;
+}
+
+
+.sign-in {
+  transition-timing-function: ease-out;
+}
+.cont.s--signup .sign-in {
+  transition-timing-function: ease-in-out;
+  transition-duration: 1.2s;
+  transform: translate3d(640px, 0, 0);
+}
+
+.sign-up {
+  transform: translate3d(-900px, 0, 0);
+}
+.cont.s--signup .sign-up {
+  transform: translate3d(0, 0, 0);
+  padding: 15px;
+}
+span.m--up {
+  color: #fff;
+  position: absolute;
+  left: 65px;
+  font-size: 25px;
+  border: 2px solid #fff;
+  border-radius: 20px;
+  padding: 8px;
+}
+
+span.m--in {
+  color: #fff;
+  position: absolute;
+  left: 65px;
+  font-size: 25px;
+  border: 2px solid #fff;
+  border-radius: 20px;
+  padding: 8px;
+}
+
+.icon-link {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  width: 32px;
+}
+.icon-link img {
+  width: 100%;
+  vertical-align: top;
+}
+.icon-link--twitter {
+  left: auto;
+  right: 5px;
+}

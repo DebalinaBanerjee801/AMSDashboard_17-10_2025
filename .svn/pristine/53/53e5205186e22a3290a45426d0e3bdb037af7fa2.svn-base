@@ -1,0 +1,531 @@
+<div class="container">
+    <div class="col-lg-12 mt-2">
+        <h1>Analyzer</h1>
+    </div>
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="card box_1">
+                <div class="card-body">
+
+                    <div class="col-lg-12  text-center">
+                        <img src="./assets/images/icon1.png">
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-9 pt-4">
+                            <h5>NO OF HOSPITALS</h5>
+                        </div>
+                        <div class="col-lg-3 pt-2 text-end">
+                            <a [routerLink]="['/home/dashboard/analyzer']">
+                                <h3 style="color:#ffb400 ;">{{analyzerHospitalCount}}</h3>
+                            </a>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card box_1">
+                <div class="card-body">
+
+                    <div class="col-lg-12  text-center">
+                        <img src="./assets/images/icon1.png">
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-8 pt-4">
+                            <h5>NO OF ANALYZERS</h5>
+                        </div>
+                        <div class="col-lg-4 pt-2 text-end">
+                            <a [routerLink]="['/home/dashboard/analyzer']">
+                                <h3 style="color:#ffb400 ;">{{analyzerCount}}</h3>
+                            </a>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card box_2">
+                <div class="card-body">
+
+                    <div class="col-lg-12  text-center">
+                        <img src="./assets/images/icon2.png">
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-9 pt-4">
+                            <h5>NO OF DATA RECIEVED</h5>
+                        </div>
+                        <div class="col-lg-3 pt-2 text-end">
+                            <h3 style="color:#ffb400; cursor: pointer;"
+                            class="btn-link"
+                            (click)="getAnalyzer_Received_Send('received')"
+                            >{{ analyzer_received_count }}</h3>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card box_2">
+                <div class="card-body">
+
+                    <div class="col-lg-12  text-center">
+                        <img src="./assets/images/icon2.png">
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-9 pt-4">
+                            <h5>NO OF DATA TRANSFER TO iHMS</h5>
+                        </div>
+                        <div class="col-lg-3 pt-2 text-end">
+                            <h3 style="color:#ffb400 ;"
+                            class="btn-link"
+                            (click)="getAnalyzer_Received_Send('send')"
+                            >{{ analyzer_transfer_count }}</h3>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card box_3">
+                <div class="card-body">
+
+                    <div class="col-lg-12  text-center">
+                        <img src="./assets/images/icon3.png">
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-7 pt-4">
+                            <h5> DATA RECEIVE DATE & TIME </h5>
+                        </div>
+                        <div class="col-lg-5 pt-4 text-end">
+                            <h5 style="color:#ffb400 ;"
+                            class="btn-link"
+                            (click)="getAnalyzer_Received_Send_CurrentDay('received')"
+                            >{{analyzer_received_dateTime}}</h5>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card box_4">
+                <div class="card-body">
+
+                    <div class="col-lg-12  text-center">
+                        <img src="./assets/images/icon3.png">
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-7 pt-4">
+                            <h5> TRANSFER DATE & TIME </h5>
+                        </div>
+                        <div class="col-lg-5 pt-4 text-end">
+                            <h5 style="color:#ffb400 ;"
+                            class="btn-link"
+                            (click)="getAnalyzer_Received_Send_CurrentDay('send')"
+                            >{{analyzer_transfer_dateTime}}</h5>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: none;">
+        <div class="col-lg-12 mt-5">
+            <h1>Non Analyzer</h1>
+        </div>
+        <div class="row mt-2">
+            <div class="col-lg-3">
+                <div class="card box_1">
+                    <div class="card-body">
+    
+                        <div class="col-lg-12  text-center">
+                            <img src="./assets/images/icon1.png">
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-9 pt-4">
+                                <h5>NO OF HOSPITALS</h5>
+                            </div>
+                            <div class="col-lg-3 pt-2 text-end">
+                                <a [routerLink]="['/home/dashboard/non-analyzer']">
+                                    <h3 style="color:#ffb400 ;">{{nonAnalyzerHospitalCount}}</h3>
+                                </a>
+                            </div>
+    
+                        </div>
+    
+    
+    
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="card box_1">
+                    <div class="card-body">
+    
+                        <div class="col-lg-12  text-center">
+                            <img src="./assets/images/icon1.png">
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-8 pt-4">
+                                <h5>NO OF NON-ANALYZERS</h5>
+                            </div>
+                            <div class="col-lg-4 pt-2 text-end">
+                                <a [routerLink]="['/home/dashboard/non-analyzer']">
+                                    <h3 style="color:#ffb400 ;">{{nonAnalyzerCount}}</h3>
+                                </a>
+                            </div>
+    
+                        </div>
+    
+    
+    
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="card box_2">
+                    <div class="card-body">
+    
+                        <div class="col-lg-12  text-center">
+                            <img src="./assets/images/icon2.png">
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-7 pt-4">
+                                <h5>NO OF DATA RECIEVED</h5>
+                            </div>
+                            <div class="col-lg-5 pt-2 text-end">
+                                <!-- <a [routerLink]="['/home/dashboard/dicom-files-summary']"> -->
+                                <h3 style="color:#ffb400 ;" class="btn-link"
+                                    (click)="getNonAnalyzer_Received_Send('received', 0)">{{non_analyzer_received_count}}
+                                </h3>
+                                <!-- </a> -->
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="card box_2">
+                    <div class="card-body">
+    
+                        <div class="col-lg-12  text-center">
+                            <img src="./assets/images/icon2.png">
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-7 pt-4">
+                                <h5>NO OF DATA TRANSFER TO iHMS</h5>
+                            </div>
+                            <div class="col-lg-5 pt-2 text-end">
+                                <!-- <a [routerLink]="['/home/dashboard/dicom-files-summary']"> -->
+                                <h3 style="color:#ffb400 ;" class="btn-link"
+                                    (click)="getNonAnalyzer_Received_Send('send', 0)">{{non_analyzer_transfer_count}}</h3>
+                                <!-- </a> -->
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="card box_3">
+                    <div class="card-body">
+    
+                        <div class="col-lg-12  text-center">
+                            <img src="./assets/images/icon3.png">
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-7 pt-4">
+                                <h5> DATA RECEIVE DATE & TIME </h5>
+                            </div>
+                            <div class="col-lg-5 pt-4 text-end">
+                                <h5 style="color:#ffb400 ;" class="btn-link"
+                                    (click)="getNonAnalyzer_Received_Send('received', 1)">
+                                    {{non_analyzer_received_dateTime}}
+                                </h5>
+                            </div>
+    
+                        </div>
+    
+    
+    
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="card box_4">
+                    <div class="card-body">
+    
+                        <div class="col-lg-12  text-center">
+                            <img src="./assets/images/icon3.png">
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-7 pt-4">
+                                <h5> TRANSFER DATE & TIME </h5>
+                            </div>
+                            <div class="col-lg-5 pt-4 text-end">
+    
+                                <h5 style="color:#ffb400 ;" class="btn-link"
+                                    (click)="getNonAnalyzer_Received_Send('send', 1)">
+                                    {{non_analyzer_transfer_dateTime}}</h5>
+    
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="card box_4">
+                    <div class="card-body">
+    
+                        <div class="col-lg-12  text-center">
+                            <img src="./assets/images/icon3.png">
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-7 pt-4">
+                                <h5> DICOM Files </h5>
+                            </div>
+                            <div class="col-lg-5 pt-2 text-end">
+                                <a [routerLink]="['/home/dashboard/dicom-files']">
+                                    <h3 style="color:#ffb400 ;">{{dicomFileCount}}</h3>
+                                </a>
+                            </div>
+    
+                        </div>
+    
+    
+    
+                    </div>
+                </div>
+            </div>
+    
+        </div>
+    </div>
+    <!-- Modal For Top Data Receive Date Time ANALYZER -->
+    <!-- <div class="modal fade show d-block" id="recievedDateTimeModalAnalyzer" tabindex="-1" *ngIf="showReceivedModalAnalyzer"
+        aria-hidden="true" style="background:rgba(0, 0, 0, 0.532);">
+
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" (click)="closeModal()">
+                    <i class="fas fa-circle-arrow-left text-primary icon-hover" style="font-size: 1.5rem; cursor: pointer;"
+                    ></i>
+                </button>
+                    <h1 class="modal-title fs-3 text-center" id="recievedDateTimeModalLabel">Data Received Date Time
+                    </h1>
+                    
+                </div>
+                <div class="modal-body">
+
+                    <div class="table-responsive">
+                        <ngx-datatable class="table table-striped bootstrap text-center fs-6" [rows]=""
+                            [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'"
+                             [limit]="limit" >
+
+                            <ngx-datatable-column name="Hospital" prop="hospitalName" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Received Date Time" headerClass="text-center" cellClass="text-center">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row.receiveDateTime }}
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Modal For Top Data Transfer Date Time ANALYZER-->
+    <div class="modal fade show d-block" id="receivedTransferredAllModalAnalyzer" tabindex="-1"  *ngIf="showReceivedSendAllModalAnalyzer"
+        aria-hidden="true" style="background:rgba(0, 0, 0, 0.532);">
+
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" (click)="closeModal()">
+                        <i class="fas fa-circle-arrow-left text-primary icon-hover" style="font-size: 1.5rem; cursor: pointer;"></i>
+                    </button>
+                    <h1 class="modal-title fs-3 text-center" id="receivedTransferredAllModalAnalyzerLabel">Details
+                    </h1>
+                
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <ngx-datatable class="table table-striped bootstrap text-center fs-6" [rows]="transferReceivedAllAnalyzerList"
+                            [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="limit"
+                            >
+
+                            <!-- <ngx-datatable-column name="Analyzer" prop="analyzerId" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column> -->
+                            
+                            <ngx-datatable-column name="Barcode" prop="barcode" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Hospital" prop="hospitalName" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+
+                            <ngx-datatable-column name="Hospital Code" prop="hospitalCode" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Date" headerClass="text-center" cellClass="text-center">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row.processed_Date | date:'dd-MM-yyyy' }}
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column name="Total Count" prop="totalCount" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+
+                            <ngx-datatable-column name="Status" prop="data_Status" headerClass="text-center"
+                            cellClass="text-center"></ngx-datatable-column>
+
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal For Top Data Receive Date Time NON - ANALYZER -->
+    <div class="modal fade show d-block" style="display: none;" id="receivedTransferredAllModalNonAnalyzer" tabindex="-1" *ngIf="showReceivedSendAllModalNonAnalyzer"
+        aria-hidden="true" style="background:rgba(0, 0, 0, 0.532);">
+
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" (click)="closeModal()">
+                    <i class="fas fa-circle-arrow-left text-primary icon-hover" style="font-size: 1.5rem; cursor: pointer;"
+                    ></i>
+                </button>
+                    <h1 class="modal-title fs-3 text-center" id="receivedTransferredAllModalNonAnalyzerLabel">Details
+                    </h1>
+                    <!-- <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> -->
+                </div>
+                <div class="modal-body">
+
+                    <div class="table-responsive">
+                        <ngx-datatable class="table table-striped bootstrap text-center fs-6" [rows]="transferReceivedAllNonAnalyzerList"
+                            [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'"
+                             [limit]="limit" >
+
+                            <!-- <ngx-datatable-column name="Id" prop="id" headerClass="text-center" cellClass="text-center"></ngx-datatable-column> -->
+                            
+                            <ngx-datatable-column name="Asset" prop="assetName" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Barcode" prop="barcode" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+
+                            <ngx-datatable-column name="Hospital" prop="hospitalName" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <!-- <ngx-datatable-column name="Patient Id" prop="patientId" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Patient Name" prop="patientName" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column> -->
+                            
+                            <!-- <ngx-datatable-column name="Study Date" prop="studyDate" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column> -->
+
+                            <ngx-datatable-column name="Hospital Code" prop="hospitalCode" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Received Date Time" headerClass="text-center" cellClass="text-center">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row.processedDate }}
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column name="Total Count" prop="totalCount" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+
+                            <ngx-datatable-column name="Status" prop="data_Status" headerClass="text-center"
+                            cellClass="text-center"></ngx-datatable-column>
+
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal For Top Data Transfer Date Time NON - ANALYZER-->
+    <!-- <div class="modal fade show d-block" id="transferDateTimeModal" tabindex="-1"  *ngIf="showTransferedModal"
+        aria-hidden="true" style="background:rgba(0, 0, 0, 0.532);">
+
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" (click)="closeModal()">
+                    <i class="fas fa-circle-arrow-left text-primary icon-hover" style="font-size: 1.5rem; cursor: pointer;"
+                    ></i>
+                </button>
+                    <h1 class="modal-title fs-3 text-center" id="transferDateTimeModalLabel">Data Transfer Date Time
+                    </h1>
+                     
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <ngx-datatable class="table table-striped bootstrap text-center fs-6" [rows]="transferTopDataList"
+                            [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="limit"
+                            >
+                            <ngx-datatable-column name="Id" prop="id" headerClass="text-center" cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Hospital" prop="hospitalName" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Asset" prop="assetName" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Barcode" prop="barcode" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Patient Id" prop="patientId" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Patient Name" prop="patientName" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+                            
+                            <ngx-datatable-column name="Study Date" prop="studyDate" headerClass="text-center"
+                                cellClass="text-center"></ngx-datatable-column>
+
+                            <ngx-datatable-column name="Transfer Date" headerClass="text-center" cellClass="text-center">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    {{ row.transferDateTime}}
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+</div>

@@ -1,0 +1,36 @@
+::ng-deep .ng-select .ng-arrow-wrapper span {
+  display: none !important;
+}
+
+::ng-deep .ng-select .ng-arrow-wrapper::after {
+  content: "\f107"; /* fa-angle-down */
+  font-family: "FontAwesome";
+  font-weight: 500; /* Or 400 depending on your FA version */
+  font-size: 1.1rem;
+  color: #abafb4; /* Bootstrap text color */
+}
+
+::ng-deep .ng-select .ng-arrow-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  /* height: 5rem; */
+}
+
+::ng-deep .ngx-datatable.bootstrap .datatable-footer {
+  display: block !important;
+  background: rgb(142, 141, 141);
+  border-top: 1px solid #ccc;
+}
+
+::ng-deep datatable-header .datatable-row-center {
+  background: #0c47ba;
+  color: white;
+}
+
+.icon-hover:hover {
+  color: darkred;       /* Change color on hover */
+  transform: scale(1.1); /* Slight zoom effect */
+  transition: all 0.2s ease-in-out;
+}

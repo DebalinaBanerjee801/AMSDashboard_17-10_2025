@@ -1,0 +1,145 @@
+.ng-select-header,
+.ng-option-row {
+  background-color: #f8f9fa;
+}
+
+.ng-option-row:hover {
+  background-color: #e9ecef;
+}
+
+.border-end {
+  border-right: 1px solid #dee2e6 !important;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #dee2e6 !important;
+}
+
+::ng-deep .ngx-datatable.bootstrap .datatable-footer {
+  display: block !important;
+  background: rgb(142, 141, 141);
+  border-top: 1px solid #ccc;
+}
+
+::ng-deep datatable-header .datatable-row-center {
+  background: #0c47ba;
+  color: white;
+}
+
+.icon-hover:hover {
+  color: darkred;       /* Change color on hover */
+  transform: scale(1.1); /* Slight zoom effect */
+  transition: all 0.2s ease-in-out;
+}
+
+/* Below Approval Modal */
+
+.custom-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3); /* light overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.custom-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  outline: none; /* allow focus for key events */
+}
+
+.custom-modal-content {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+}
+
+/* Optional: consistent width class */
+.custom-modal-md {
+  min-width: 360px;
+}
+
+/* Close (×) button */
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #888;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.action-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  i {
+    font-size: 18px;
+    cursor: pointer;
+    margin-right: 12px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+.switch-container button {
+  padding: 8px 16px;
+  margin-right: 10px;
+  border: none;
+  background-color: #e0e0e0;
+  cursor: pointer;
+}
+
+.switch-container button.active {
+  background-color: #5236c2;
+  color: white;
+}
+
+.badge {
+  font-size: 0.6rem;
+  padding: 0.25em 0.4em;
+  z-index: 10;
+}

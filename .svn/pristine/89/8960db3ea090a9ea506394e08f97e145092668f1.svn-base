@@ -1,0 +1,110 @@
+<div class="page-wrapper">
+    <div class="page-body">
+        <div class="container-xl">
+            <button type="button">
+                    <i class="fas fa-circle-arrow-left text-primary icon-hover" (click)="navigateBack()" style="font-size: 1.5rem; cursor: pointer;"
+                    ></i>
+                </button>
+            <h1 class="page-title mb-3 px-3 fs-2 d-flex justify-content-center">
+                <span>Menu Permission</span>
+            </h1>
+            <div class="row row-deck row-cards">
+                <div class="col-12">
+                    <div class="w-100">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="mx-1 mt-1 p-2">
+                                    <div class="row">
+                                        <div class="col-xl-3 mb-3">
+                                            <label class="form-label">User</label>
+                                            <!-- <select [(ngModel)]="userSelected" name="UserNameFrm" class="form-select">
+                                                <option *ngFor="let u of userList" [ngValue]="u">
+                                                    {{ u.userName }}
+                                                </option>
+                                            </select> -->
+                                            <ng-select [items]="users" [appendTo]="'body'" bindLabel="userName"
+                                                [(ngModel)]="userSelect" [multiple]="false">
+                                            </ng-select>
+                                        </div>
+                                        <div class="col-xl-3 mb-3">
+                                            <br>
+                                            <button class="btn btn-info mt-2" type="button"
+                                                (click)="generateList()">Filter</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="mx-1 mt-2 p-1">
+                                    <div class="table-responsive">
+                                        <div class="d-flex align-items-center">
+                                            <label class="me-2 mb-0" for="Entries"></label>
+                                            <select class="form-select w-auto" [(ngModel)]="limit" name="Entries">
+                                                <option *ngFor="let n of [5,10,20,50,100]" [value]="n">{{n}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <ngx-datatable class="table table-striped bootstrap text-center"
+                                            [rows]="menuPermissionList" [columnMode]="'force'" [headerHeight]="50"
+                                            [footerHeight]="10" [rowHeight]="'auto'" [limit]="limit">
+
+                                            <!-- <ngx-datatable-column name="Sl" [width]="50" headerClass="text-center"
+                                                cellClass="text-center">
+                                                <ng-template let-row="row" let-rowIndex="rowIndex"
+                                                    ngx-datatable-cell-template>
+                                                    {{ rowIndex + 1 }}
+                                                </ng-template>
+                                            </ngx-datatable-column> -->
+
+                                            <!-- <ngx-datatable-column name="User Name" prop="menuId" headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column> -->
+
+                                            <ngx-datatable-column name="User Name" prop="userName"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+
+                                            <ngx-datatable-column name="Menu Name" prop="menuName"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+                                            <ngx-datatable-column headerClass="text-center" name="View"
+                                                [sortable]="false" cellClass="text-center">
+                                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                                    <input type="checkbox" class="checkbox" [(ngModel)]="row.canView" />
+                                                </ng-template>
+                                            </ngx-datatable-column>
+
+                                            <ngx-datatable-column headerClass="text-center" name="Edit"
+                                                [sortable]="false" cellClass="text-center">
+                                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                                    <input type="checkbox" class="checkbox" [(ngModel)]="row.canEdit" />
+                                                </ng-template>
+                                            </ngx-datatable-column>
+
+                                            <ngx-datatable-column headerClass="text-center" name="Delete"
+                                                [sortable]="false" cellClass="text-center">
+                                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                                    <input type="checkbox" class="checkbox"
+                                                        [(ngModel)]="row.canDelete" />
+                                                </ng-template>
+                                            </ngx-datatable-column>
+
+                                        </ngx-datatable>
+                                    </div>
+                                </div>
+                                <div class="mt-3 mb-3 border-top">
+                                    <div class="d-flex justify-content-end mx-3 mt-3 mb-2">
+                                        <button class="btn btn-info mx-2" type="button" (click)="hanldeOnSubmit()">
+                                            Update
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

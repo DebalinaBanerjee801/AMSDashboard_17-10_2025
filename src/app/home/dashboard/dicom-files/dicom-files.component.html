@@ -1,0 +1,192 @@
+<div class="page-wrapper">
+    <div class="page-body">
+        <div class="container-xl">
+            <h1 class="page-title mb-3 px-3 fs-2 d-flex justify-content-center">
+                <span>Dicom Viewer</span>
+            </h1>
+            <div class="row row-deck row-cards">
+                <div class="col-12">
+                    <div class="w-100">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="mx-1 mt-1 p-2">
+                                    <div class="row">
+                                        <div class="col-xl-3 mb-3">
+                                            <label for="District" class="form-label">District: </label>
+                                            <div class="custom-ng-select-wrapper">
+                                                <ng-select [items]="districts" name="districtId"
+                                                    bindLabel="districtName" [(ngModel)]="districtSelect"
+                                                    [multiple]="true" (change)="FilterHospitals()">
+                                                </ng-select>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-3 mb-3">
+                                            <label for="HospitalType" class="form-label">Hospital Type: </label>
+                                            <div class="custom-ng-select-wrapper">
+                                                <ng-select [items]="hospitalTypes" name="HospitalType"
+                                                    bindLabel="typeName" [(ngModel)]="hospitalTypeSelect"
+                                                    [multiple]="true" (change)="FilterHospitals()">
+                                                </ng-select>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-3 mb-3">
+                                            <label for="Hospital" class="form-label">Hospital: </label>
+                                            <div class="custom-ng-select-wrapper">
+                                                <ng-select [items]="hospitals" name="Hospital" bindLabel="hospitalName"
+                                                    [(ngModel)]="hospitalSelect" [multiple]="true">
+                                                </ng-select>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-3 mb-3">
+                                            <label class="form-label">Asset Type: </label>
+                                            <ng-select [items]="assetType" bindLabel="assetTypeName"
+                                                [(ngModel)]="assetTypeSelect" [multiple]="true">
+                                            </ng-select>
+                                        </div>
+                                        <div class="col-xl-3 mb-3">
+                                            <label class="fa-sm">From Date</label>
+                                            <input type="date" class="form-control-sm" [(ngModel)]="fromDateFilter">
+                                        </div>
+                                        <div class="col-xl-3 mb-3">
+                                            <label class="fa-sm">To Date</label>
+                                            <input type="date" class="form-control-sm" [(ngModel)]="toDateFilter">
+                                        </div>
+                                        <div class="col-xl-3 mb-3 text-end">
+                                            <!-- <div class=" d-flex justify-content-end"> -->
+                                            <button class="btn btn-info btn mt-2"
+                                                (click)="generateDicomList()">Generate</button>
+                                        </div>
+                                        <!-- </div> -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="mx-1 mt-2 p-1">
+                                    <div *ngIf="isListLoading" class="text-center my-3">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="!isListLoading">
+                                        <div class="table-responsive">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <div class="d-flex align-items-center">
+                                                    <label class="me-2 mb-0" for="Entries"></label>
+                                                    <select class="form-select w-auto" [(ngModel)]="limit"
+                                                        name="Entries">
+                                                        <option *ngFor="let n of [5,10,20,50,100]" [value]="n">{{n}}
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <ngx-datatable class="table table-striped bootstrap text-center"
+                                                [rows]="filteredDicomList" [columnMode]="'force'" [headerHeight]="50"
+                                                [footerHeight]="50" [rowHeight]="'auto'" [limit]="limit">
+
+                                                <ngx-datatable-column name="Sl" [width]="50" headerClass="text-center"
+                                                    cellClass="text-center">
+                                                    <ng-template let-row="row" let-rowIndex="rowIndex"
+                                                        ngx-datatable-cell-template>
+                                                        {{ rowIndex + 1 }}
+                                                    </ng-template>
+                                                </ngx-datatable-column>
+
+                                                <ngx-datatable-column name="Hospital" prop="hospitalName"
+                                                    headerClass="text-center"
+                                                    cellClass="text-center"></ngx-datatable-column>
+
+                                                <ngx-datatable-column name="Asset Type" prop="assetName"
+                                                    headerClass="text-center"
+                                                    cellClass="text-center"></ngx-datatable-column>
+
+                                                <ngx-datatable-column name="Barcode" prop="barcode"
+                                                    headerClass="text-center"
+                                                    cellClass="text-center"></ngx-datatable-column>
+
+                                                <ngx-datatable-column name="Patient Id" prop="patientId"
+                                                    headerClass="text-center"
+                                                    cellClass="text-center"></ngx-datatable-column>
+
+                                                <ngx-datatable-column name="Patient Name" prop="patientName"
+                                                    headerClass="text-center"
+                                                    cellClass="text-center"></ngx-datatable-column>
+
+                                                <!-- <ngx-datatable-column name="Received Date" prop="received_Date_time"
+                                                    headerClass="text-center"
+                                                    cellClass="text-center"></ngx-datatable-column> -->
+
+                                                <ngx-datatable-column name="Date" headerClass="text-center"
+                                                    cellClass="text-center">
+                                                    <ng-template let-row="row" ngx-datatable-cell-template>
+                                                        {{ row.received_Date_time | date:'dd-MM-yyyy' }}
+                                                    </ng-template>
+                                                </ngx-datatable-column>
+
+                                                <ngx-datatable-column name="Action" [sortable]="false"
+                                                    cellClass="text-center">
+                                                    <ng-template let-row="row" ngx-datatable-cell-template>
+                                                        <button class="btn btn-success my-2" type="button"
+                                                            (click)="viewDicomFile(row.barcode, row.hospitalCode, row.patientId, row.file_Name)">
+                                                            View
+                                                        </button>
+                                                    </ng-template>
+                                                </ngx-datatable-column>
+
+                                            </ngx-datatable>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Modal-2 -->
+<div class="modal fade show d-block" tabindex="-1" *ngIf="showDicomImage" style="background: rgb(255, 255, 255);">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" (click)="closeDicomViewModal()">
+                    <i class="fas fa-circle-arrow-left text-primary icon-hover"
+                        style="font-size: 1.5rem; cursor: pointer;"></i>
+                </button>
+                <h5 class="modal-title">Dicom View</h5>
+            </div>
+            <div class="modal-body">
+                <div *ngIf="isLoading" class="text-center my-3">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <!-- <div class="alert alert-danger text-center"
+                >
+                    {{ loadError }}
+                </div> -->
+                <div class="card">
+                    <div class="card-body">
+                        <div #dicomElement id="dicomViewer" style="
+                                width: 100%;
+                                height: 80vh;
+                                background-color: black;
+                                position: relative;
+                                touch-action: none;
+                                overflow: hidden;
+                                user-select: none;
+                            ">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

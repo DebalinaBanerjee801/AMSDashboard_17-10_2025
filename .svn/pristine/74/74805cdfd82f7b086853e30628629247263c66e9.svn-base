@@ -1,0 +1,34 @@
+<!-- <div #dicomElement
+     id="dicomViewer"
+     style="width:512px; height:512px; background-color:black; margin-top:20px;"
+>
+</div> -->
+
+<div #dicomElement id="dicomViewer" style="
+    width: 100%;
+    height: 80vh;
+    background-color: black;
+    position: relative;
+    touch-action: none;
+    overflow: hidden;
+    user-select: none;
+  ">
+</div>
+
+<!-- <div
+  #dicomElement
+  id="dicomViewer"
+  style="
+    width: 512px;
+    height: 512px;
+    background-color: black;
+    margin-top: 20px;
+    display: block;
+    position: relative;
+    touch-action: none; /* Prevents default browser gestures */
+    overflow: hidden;   /* Prevents scrollbars from interfering */
+    user-select: none;  /* Prevents accidental text selection */
+  "
+>
+</div> -->
+

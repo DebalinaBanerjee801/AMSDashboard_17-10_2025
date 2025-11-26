@@ -1,0 +1,1202 @@
+<div class="container mt-2">
+    <div class="row">
+        <!-- Analyzers Section -->
+        <div class="col-lg-6">
+            <div class="card box_1 mb-4">
+                <div class="card-header text-center py-2 box_header">
+                    <h5 class="mb-0">Analyzers</h5>
+                </div>
+                <div class="card-body p-3">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card h-100 box">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <img src="./assets/images/icon1.png" alt="Hospitals">
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">NO OF HOSPITALS</h6>
+                                        <h3 class="mb-0" style=" cursor: pointer;" (click)="showHospitalDetails('analyzer')">
+                                            {{analyzerHospitalCount}}
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card h-100 box">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <img src="./assets/images/icon2.png" alt="Analyzers">
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">NO OF ANALYZERS</h6>
+                                        <h3 class="mb-0" style=" cursor: pointer;" (click)="showAnalyzerDetails('analyzer')">
+                                            {{analyzerCount}}
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- Non Analyzers Section -->
+        <div class="col-lg-6">
+            <div class="card box_1 mb-4">
+                <div class="card-header text-center py-2 box_header" >
+                    <h5 class="mb-0">Non Analyzers</h5>
+                </div>
+                <div class="card-body p-3">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card h-100 box">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <img src="./assets/images/icon1.png" alt="Hospitals">
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">NO OF HOSPITALS</h6>
+                                        <h3 class="mb-0" style="cursor: pointer;" (click)="showHospitalDetails('non-analyzer')">
+                                            {{nonAnalyzerHospitalCount}}
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card h-100 box">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <img src="./assets/images/icon2.png" alt="Non Analyzers">
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">NO OF NON-ANALYZERS</h6>
+                                        <h3 class="mb-0" style=" cursor: pointer;" (click)="showAnalyzerDetails('non-analyzer')">
+                                            {{nonAnalyzerCount}}
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Report Section -->
+    <div class="row mt-4">
+        <div class="col-lg-12">
+            <div class="card box_1 mb-4">
+                <div class="card-header text-center py-2  box_header2" >
+                    <h5 class="mb-0">Report</h5>
+                </div>
+                <div class="card-body p-3">
+                    <div class="row g-4">
+                        <div class="col-lg-3">
+                            <div class="card h-100 box">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <img src="./assets/images/icon3.png" alt="Daily Report">
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">DAILY REPORT</h6>
+                                        <button class="btn btn-link p-0"  (click)="showReports('daily')">
+                                            <i class="fas fa-arrow-circle-right fa-2x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card h-100 box">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <img src="./assets/images/icon4.png" alt="Reports">
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">REPORTS</h6>
+                                        <button class="btn btn-link p-0"  (click)="showReports('all')">
+                                            <i class="fas fa-arrow-circle-right fa-2x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card h-100 box">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <img src="./assets/images/icon5.png" alt="Active Asset">
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">ACTIVE ASSET</h6>
+                                        <h3 class="mb-0" style=" cursor: pointer;" (click)="showAssets('active')">
+                                            {{activeAssetCount}}
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="card h-100 box">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <img src="./assets/images/icon6.png" alt="Installed Asset">
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">INSTALLED ASSET</h6>
+                                        <h3 class="mb-0" style=" cursor: pointer;" (click)="showAssets('installed')">
+                                            {{installedAssetCount}}
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hospital Details Modal -->
+    <div class="modal fade show d-block" id="hospitalDetailsModal" tabindex="-1" *ngIf="showHospitalModal"
+        aria-hidden="true" style="background:rgba(0, 0, 0, 0.532);">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-info" style="color: #fff;">
+                    <h1 class="modal-title fs-3  w-100">{{currentType | titlecase}} : Hospitals</h1>
+                    <button type="button" class="btn-close" (click)="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Table Controls -->
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="d-flex align-items-center">
+                                <label class="me-2">Show</label>
+                                <select class="form-select w-auto" [(ngModel)]="entriesPerPage" (change)="onEntriesChange()">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                <label class="ms-2">entries</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 ms-auto">
+                            <div class="search-box">
+                                <i class="fas fa-search position-absolute ps-3" style="top: 50%; transform: translateY(-50%);"></i>
+                                <input 
+                                    type="text" 
+                                    class="form-control ps-5" 
+                                    placeholder="Search..." 
+                                    (input)="searchHospitals($event)"
+                                    [(ngModel)]="searchTerm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div *ngIf="loading" class="text-center my-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-responsive" *ngIf="!loading" >
+                        <ngx-datatable 
+                            class="bootstrap"
+                            [rows]="filteredHospitalList"
+                            [columns]="columns"
+                            [columnMode]="'force'"
+                            [headerHeight]="50"
+                            [footerHeight]="50"
+                            [rowHeight]="'auto'"
+                            [limit]="entriesPerPage"
+                            [loadingIndicator]="loading"
+                            [scrollbarH]="true"
+                            [scrollbarV]="false"
+                            [reorderable]="true"
+                            [sorts]="[{prop: 'hospitalName', dir: 'asc'}]">
+                            
+                            <ngx-datatable-column 
+                                name="Hospital Name" 
+                                prop="hospitalName"
+                                [width]="250"
+                                [resizeable]="true"
+                                cellClass="text-center"
+                                headerClass="text-center"
+                                [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="fw-medium">{{row.hospitalName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column 
+                                name="Hospital Type" 
+                                prop="hospitalTypeCode"
+                                [width]="100"
+                                [resizeable]="true"
+                                headerClass="text-center"
+                                cellClass="text-center"
+                                [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="fw-medium">{{row.hospitalTypeCode}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column 
+                                name="District" 
+                                prop="districtName"
+                                [width]="150"
+                                [resizeable]="true"
+                                headerClass="text-center"
+                                cellClass="text-center"
+                                [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span>{{row.districtName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column 
+                                name="Zone" 
+                                prop="Zone"
+                                [width]="100"
+                                [resizeable]="true"
+                                headerClass="text-center"
+                                cellClass="text-center"
+                                [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span>{{row.zoneName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <ngx-datatable-column 
+                                name="Device Count" 
+                                prop="deviceCount"
+                                [width]="100"
+                                [resizeable]="true"
+                                headerClass="text-center"
+                                cellClass="text-center"
+                                [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="badge bg-success hover-opacity" 
+                                          style="cursor: pointer; transition: opacity 0.2s;" 
+                                          (click)="showHospitalDevices(row)"
+                                          onmouseover="this.style.opacity='0.8'" 
+                                          onmouseout="this.style.opacity='1'">
+                                        {{row.deviceCount}}
+                                    </span>
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analyzer Details Modal -->
+    <div class="modal fade show d-block" id="analyzerDetailsModal" tabindex="-1" *ngIf="showAnalyzerModal"
+        aria-hidden="true" style="background:rgba(0, 0, 0, 0.532);">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h1 class="modal-title fs-3 text-center w-100">{{currentType | titlecase}} : Devices</h1>
+                    <button type="button" class="btn-close" (click)="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Table Controls -->
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="d-flex align-items-center">
+                                <label class="me-2">Show</label>
+                                <select class="form-select w-auto" [(ngModel)]="analyzerEntriesPerPage"
+                                    (change)="onAnalyzerEntriesChange()">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                <label class="ms-2">entries</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 ms-auto">
+                            <div class="search-box">
+                                <i class="fas fa-search position-absolute ps-3"
+                                    style="top: 50%; transform: translateY(-50%);"></i>
+                                <input type="text" class="form-control ps-5" placeholder="Search devices..."
+                                    (input)="searchAnalyzers($event)" [(ngModel)]="analyzerSearchTerm">
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- Loading Spinner -->
+                    <div *ngIf="loading" class="text-center my-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+    
+                    <!-- Table -->
+                    <div class="table-responsive" *ngIf="!loading">
+                        <ngx-datatable class="bootstrap expandable" [rows]="filteredDeviceList" [columnMode]="'force'"
+                            [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'" [limit]="analyzerEntriesPerPage"
+                            [loadingIndicator]="loading" [scrollbarH]="true" [scrollbarV]="false" [reorderable]="true"
+                            [sorts]="[{prop: 'deviceName', dir: 'asc'}]" [rowHeight]="50" [groupExpansionDefault]="false"
+                            [externalPaging]="false">
+    
+                            <ngx-datatable-column name="Barcode" prop="barcode" headerClass="text-center"
+                                cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="barcode-pill"
+                                        [class.active]="selectedBarcodeDetails?.barcode === row.barcode"
+                                        (click)="onBarcodeClick(row.barcode)">
+                                        {{row.barcode}}
+                                    </span>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <ngx-datatable-column name="Hospital Name" prop="hospitalName" headerClass="text-center"
+                                cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="fw-bold text-success">{{row.hospitalName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <ngx-datatable-column name="Service Type" prop="serviceTypeName" headerClass="text-center"
+                                cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="text-secondary">{{row.serviceTypeName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <ngx-datatable-column name="Make" prop="makeName" headerClass="text-center"
+                                cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="text-secondary">{{row.makeName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <ngx-datatable-column name="Model" prop="modelName" headerClass="text-center"
+                                cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="text-secondary">{{row.modelName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <!-- <ngx-datatable-column 
+                                        name="Created By" 
+                                        prop="executiveName"
+                                        [sortable]="true">
+                                    </ngx-datatable-column> -->
+    
+                            <ngx-datatable-column name="Details" [sortable]="false" headerClass="text-center"
+                                cellClass="text-center" [width]="50">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <button class="btn btn-sm btn-link text-primary p-0" (click)="toggleExpandRow(row)">
+                                        <i class="fas" [class.fa-minus]="isExpanded(row)"
+                                            [class.fa-plus]="!isExpanded(row)"></i>
+                                    </button>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <!-- Expanded row template -->
+                            <ngx-datatable-row-detail [rowHeight]="400" #myDetailRow>
+                                <ng-template let-row="row" ngx-datatable-row-detail-template>
+                                    <div class="px-4 py-3 bg-light border-top border-bottom">
+                                        <div class="row g-4">
+                                            <!-- Location Information -->
+                                            <div class="col-md-4">
+                                                <h6 class="mb-3 text-primary fs-6 border-bottom pb-2">
+                                                    <i class="fas fa-map-marker-alt me-2"></i>Location Information
+                                                </h6>
+                                                <div class="details-list">
+                                                    <div class="detail-item">
+                                                        <span class="label">Building:</span>
+                                                        <span class="value">{{row.buildingName}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Floor:</span>
+                                                        <span class="value">{{row.floor}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Location:</span>
+                                                        <span class="value">{{row.latitude}}, {{row.longitude}}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+    
+                                            <!-- Asset Information -->
+                                            <div class="col-md-4">
+                                                <h6 class="mb-3 text-primary fs-6 border-bottom pb-2">
+                                                    <i class="fas fa-info-circle me-2"></i>Asset Information
+                                                </h6>
+                                                <div class="details-list">
+                                                    <div class="detail-item">
+                                                        <span class="label">Device Type:</span>
+                                                        <span class="value">{{row.deviceTypeName}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Service Type:</span>
+                                                        <span class="value">{{row.serviceTypeName}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Make:</span>
+                                                        <span class="value">{{row.makeName}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Model:</span>
+                                                        <span class="value">{{row.modelName}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Condition:</span>
+                                                        <span class="value">{{row.assetCondition || 'N/A'}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Remarks:</span>
+                                                        <span class="value text-wrap">{{row.assetRemarks || 'N/A'}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Vendor Email:</span>
+                                                        <span class="value text-wrap">{{row.vendorEmail || 'N/A'}}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+    
+                                            <!-- Technical Information -->
+                                            <div class="col-md-4">
+                                                <h6 class="mb-3 text-primary fs-6 border-bottom pb-2">
+                                                    <i class="fas fa-cogs me-2"></i>Technical Information
+                                                </h6>
+                                                <div class="details-list">
+                                                    <div class="detail-item">
+                                                        <span class="label">LIS Status:</span>
+                                                        <span class="value">
+                                                            <span class="badge rounded-pill text-wrap"
+                                                                [ngClass]="{'bg-success': row.lisCommStatus === 'Supported', 'bg-danger': row.lisCommStatus !== 'Supported'}">
+                                                                {{row.lisCommStatus}}
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">LAN Status:</span>
+                                                        <span class="value">
+                                                            <span class="badge rounded-pill text-wrap"
+                                                                [ngClass]="{'bg-success': row.lanConStatus === 'Yes', 'bg-danger': row.lanConStatus !== 'Yes'}">
+                                                                {{row.lanConStatus === 'Yes' ? 'Available' : 'Not
+                                                                Available'}}
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Internet:</span>
+                                                        <span class="value">
+                                                            <span class="badge rounded-pill text-wrap"
+                                                                [ngClass]="{'bg-success': row.internetStatus === 'Yes', 'bg-danger': row.internetStatus !== 'Yes'}">
+                                                                {{row.internetStatus === 'Yes' ? 'Available' : 'Not
+                                                                Available'}}
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">HMIS Status:</span>
+                                                        <span class="value">
+                                                            <span class="badge rounded-pill text-wrap"
+                                                                [ngClass]="{'bg-success': row.hmisStatus === 'Yes', 'bg-danger': row.hmisStatus !== 'Yes'}">
+                                                                {{row.hmisStatus === 'Yes' ? 'Available' : 'Not Available'}}
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Desktop:</span>
+                                                        <span class="value">
+                                                            <span class="badge rounded-pill text-wrap"
+                                                                [ngClass]="{'bg-success': row.desktopStatus === 'Yes', 'bg-danger': row.desktopStatus !== 'Yes'}">
+                                                                {{row.desktopStatus === 'Yes' ? 'Available' : 'Not
+                                                                Available'}}
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </ngx-datatable-row-detail>
+    
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Modal -->
+    <div class="modal fade show d-block" id="reportsModal" tabindex="-1" *ngIf="showReportsModal"
+        aria-hidden="true" style="background:rgba(0, 0, 0, 0.532);">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h1 class="modal-title fs-3 text-center w-100">{{reportType === 'daily' ? 'Daily Reports' : 'All Reports'}}</h1>
+                    <button type="button" class="btn-close" (click)="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Table Controls -->
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="d-flex align-items-center">
+                                <label class="me-2">Show</label>
+                                <select class="form-select w-auto" [(ngModel)]="reportsEntriesPerPage" (change)="onReportsEntriesChange()">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                <label class="ms-2">entries</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 ms-auto">
+                            <div class="search-box">
+                                <i class="fas fa-search position-absolute ps-3" style="top: 50%; transform: translateY(-50%);"></i>
+                                <input 
+                                    type="text" 
+                                    class="form-control ps-5" 
+                                    placeholder="Search reports..." 
+                                    (input)="searchReports($event)"
+                                    [(ngModel)]="reportsSearchTerm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div *ngIf="loading" class="text-center my-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-responsive" *ngIf="!loading"  style="height: 500px;">
+                        <ngx-datatable 
+                            class="bootstrap"
+                            [rows]="filteredReportsList"
+                            [columns]="reportsColumns"
+                            [columnMode]="'force'"
+                            [headerHeight]="50"
+                            [footerHeight]="50"
+                            [rowHeight]="'auto'"
+                            [limit]="reportsEntriesPerPage"
+                            [loadingIndicator]="loading"
+                            [scrollbarH]="true"
+                            [scrollbarV]="false"
+                            [reorderable]="true"
+                            [sorts]="[{prop: 'reportDate', dir: 'desc'}]">
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assets Modal -->
+    <div class="modal fade show d-block" id="assetsModal" tabindex="-1" *ngIf="showAssetsModal"
+        aria-hidden="true" style="background:rgba(0, 0, 0, 0.532);">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h1 class="modal-title fs-3 text-center w-100">{{assetType === 'active' ? 'Active Assets' : 'Installed Assets'}}</h1>
+                    <button type="button" class="btn-close" (click)="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Table Controls -->
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="d-flex align-items-center">
+                                <label class="me-2">Show</label>
+                                <select class="form-select w-auto" [(ngModel)]="assetsEntriesPerPage" (change)="onAssetsEntriesChange()">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                <label class="ms-2">entries</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 ms-auto">
+                            <div class="search-box">
+                                <i class="fas fa-search position-absolute ps-3" style="top: 50%; transform: translateY(-50%);"></i>
+                                <input 
+                                    type="text" 
+                                    class="form-control ps-5" 
+                                    placeholder="Search assets..." 
+                                    (input)="searchAssets($event)"
+                                    [(ngModel)]="assetsSearchTerm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div *ngIf="loading" class="text-center my-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-responsive" *ngIf="!loading"  style="height: 500px;">
+                        <ngx-datatable 
+                            class="bootstrap"
+                            [rows]="filteredAssetsList"
+                            [columns]="assetsColumns"
+                            [columnMode]="'force'"
+                            [headerHeight]="50"
+                            [footerHeight]="50"
+                            [rowHeight]="'auto'"
+                            [limit]="assetsEntriesPerPage"
+                            [loadingIndicator]="loading"
+                            [scrollbarH]="true"
+                            [scrollbarV]="false"
+                            [reorderable]="true"
+                            [sorts]="[{prop: 'hospitalName', dir: 'asc'}]">
+
+                            <!-- Hospital Name Column -->
+                            <ngx-datatable-column 
+                                name="Hospital Name" 
+                                prop="hospitalName"
+                                [sortable]="true"
+                                [width]="300">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="fw-bold text-primary">{{row.hospitalName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <!-- District Column -->
+                            <ngx-datatable-column 
+                                name="District" 
+                                prop="districtName"
+                                [sortable]="true">
+                            </ngx-datatable-column>
+
+                            <!-- Zone Column -->
+                            <ngx-datatable-column 
+                                name="Zone" 
+                                prop="zoneName"
+                                [sortable]="true">
+                            </ngx-datatable-column>
+
+                            <!-- Block Column -->
+                            <ngx-datatable-column 
+                                name="Block" 
+                                prop="blockname"
+                                [sortable]="true">
+                            </ngx-datatable-column>
+
+                            <!-- Asset Count Column -->
+                            <ngx-datatable-column 
+                                name="Asset Count" 
+                                prop="assetCount"
+                                [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="badge bg-success hover-opacity" 
+                                          style="cursor: pointer; transition: opacity 0.2s;"
+                                          (click)="showAssetDetails(row.hospitalId, assetType)"
+                                          onmouseover="this.style.opacity='0.8'" 
+                                          onmouseout="this.style.opacity='1'">
+                                        {{row.assetCount}}
+                                    </span>
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asset Details Modal -->
+    <div class="modal fade show d-block" id="assetDetailsModal" tabindex="-1" *ngIf="showAssetDetailsModal"
+        aria-hidden="true" style="background:rgba(0, 0, 0, 0.532);">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h1 class="modal-title fs-3 text-center w-100">{{assetType === 'active' ? 'Active' : 'Installed'}} Asset Details</h1>
+                    <button type="button" class="btn-close" (click)="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Table Controls -->
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="d-flex align-items-center">
+                                <label class="me-2">Show</label>
+                                <select class="form-select w-auto" [(ngModel)]="assetDetailsEntriesPerPage" (change)="onAssetDetailsEntriesChange()">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                <label class="ms-2">entries</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 ms-auto">
+                            <div class="search-box">
+                                <i class="fas fa-search position-absolute ps-3" style="top: 50%; transform: translateY(-50%);"></i>
+                                <input 
+                                    type="text" 
+                                    class="form-control ps-5" 
+                                    placeholder="Search assets..." 
+                                    (input)="searchAssetDetails($event)"
+                                    [(ngModel)]="assetDetailsSearchTerm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div *ngIf="loading" class="text-center my-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-responsive" *ngIf="!loading">
+                        <ngx-datatable 
+                            class="bootstrap expandable" style="height: 500px;"
+                            [rows]="filteredAssetDetailsList"
+                            [columnMode]="'force'" 
+                            [headerHeight]="50" 
+                            [footerHeight]="50" 
+                            [rowHeight]="'auto'"
+                            [limit]="assetDetailsEntriesPerPage"
+                            [loadingIndicator]="loading"
+                            [scrollbarH]="true"
+                            [scrollbarV]="true"
+                            [reorderable]="true"
+                            [sorts]="[{prop: 'barcode', dir: 'asc'}]"
+                            [rowHeight]="50"
+                            [groupExpansionDefault]="false">
+
+
+                            <!-- Hospital Name Column -->
+                            <ngx-datatable-column 
+                                name="Hospital Name" 
+                                prop="hospitalName"
+                                [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="fw-bold text-success">{{row.hospitalName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+
+                            <!-- Department Column -->
+                            <ngx-datatable-column 
+                                name="Department" 
+                                prop="departmentName"
+                                [sortable]="true">
+                            </ngx-datatable-column>
+
+                            <!-- Service Type Column -->
+                            <ngx-datatable-column 
+                                name="Service Type" 
+                                prop="serviceTypeName"
+                                [sortable]="true">
+                            </ngx-datatable-column>
+
+                            <!-- Device Type Column -->
+                            <ngx-datatable-column 
+                                name="Device Type" 
+                                prop="deviceTypeName"
+                                [sortable]="true">
+                            </ngx-datatable-column>
+
+                            <!-- Make Column -->
+                            <ngx-datatable-column 
+                                name="Make" 
+                                prop="makeName"
+                                [sortable]="true">
+                            </ngx-datatable-column>
+                            
+                            <!-- Barcode Column -->
+                            <ngx-datatable-column name="Barcode" prop="barcode" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="barcode-pill" [class.active]="selectedBarcodeDetails?.barcode === row.barcode"
+                                        (click)="onBarcodeClick(row.barcode)">
+                                        {{row.barcode}}
+                                    </span>
+                                </ng-template>
+                            </ngx-datatable-column>
+
+
+                            <!-- Details Column -->
+                            <!-- <ngx-datatable-column 
+                                name="Details" 
+                                [sortable]="false"
+                                [width]="50">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <button class="btn btn-sm btn-link text-primary p-0" 
+                                            (click)="toggleExpandRow(row)">
+                                        <i class="fas" [class.fa-minus]="isExpanded(row)" [class.fa-plus]="!isExpanded(row)"></i>
+                                    </button>
+                                </ng-template>
+                            </ngx-datatable-column> -->
+
+                            <!-- Expanded row template -->
+                            <ngx-datatable-row-detail class="p-2 bg" [rowHeight]="400" #myDetailRow>
+                                <ng-template let-row="row" ngx-datatable-row-detail-template>
+                                    <div class="px-4 py-3 bg-light border-top border-bottom">
+                                        <div class="row g-4">
+                                            <!-- Location Information -->
+                                            <div class="col-md-4">
+                                                <h6 class="mb-3 text-primary fs-6 border-bottom pb-2">
+                                                    <i class="fas fa-map-marker-alt me-2"></i>Location Information
+                                                </h6>
+                                                <div class="details-list">
+                                                    <div class="detail-item">
+                                                        <span class="label">Building:</span>
+                                                        <span class="value">{{row.buildingName}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Floor:</span>
+                                                        <span class="value">{{row.floor}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Location:</span>
+                                                        <span class="value">{{row.latitude}}, {{row.longitude}}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Asset Information -->
+                                            <div class="col-md-4">
+                                                <h6 class="mb-3 text-primary fs-6 border-bottom pb-2">
+                                                    <i class="fas fa-info-circle me-2"></i>Asset Information
+                                                </h6>
+                                                <div class="details-list">
+                                                    <div class="detail-item">
+                                                        <span class="label">Model:</span>
+                                                        <span class="value">{{row.modelName}}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <span class="label">Asset Remarks:</span>
+                                                        <span class="value">{{row.assetRemarks || 'N/A'}}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Technical Information -->
+                                            <div class="col-md-4">
+                                                <h6 class="mb-3 text-primary fs-6 border-bottom pb-2">
+                                                    <i class="fas fa-cogs me-2"></i>Technical Information
+                                                </h6>
+                                                <div class="details-list">
+                                                    <div class="detail-item">
+                                                        <span class="label">LAN Status:</span>
+                                                        <span class="value">
+                                                            <span class="badge rounded-pill" [ngClass]="{'bg-success': row.lanConStatus === 'Active', 'bg-danger': row.lanConStatus !== 'Active'}">
+                                                                {{row.lanConStatus == 'Yes' ? 'Available' : 'Not Available'}}
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Data Transfer Information (shown when barcode is clicked) -->
+                                            <div class="col-12" *ngIf="selectedBarcodeDetails?.barcode === row.barcode">
+                                                <div class="data-transfer-section">
+                                                    <div class="data-transfer-header">
+                                                        <i class="fas fa-exchange-alt"></i>
+                                                        <span>Data Transfer Information</span>
+                                                    </div>
+                                                    <div class="data-transfer-grid">
+                                                        <!-- Registration Info -->
+                                                        <div class="transfer-stats">
+                                                            <div class="mb-3">
+                                                                <div class="label">Asset Registered On</div>
+                                                                <div class="value timestamp">{{selectedBarcodeDetails?.assetRegisteredDate || 'N/A'}}</div>
+                                                            </div>
+                                                            <div>
+                                                                <div class="label">First Test Done On</div>
+                                                                <div class="value timestamp">{{selectedBarcodeDetails?.assetInstallationDate || 'N/A'}}</div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <!-- Last Transfer Info -->
+                                                        <div class="transfer-stats">
+                                                            <div class="mb-3">
+                                                                <div class="label">Last Test Done On</div>
+                                                                <div class="value timestamp">{{selectedBarcodeDetails?.lastReceivedDateTime || 'N/A'}}</div>
+                                                            </div>
+                                                            <div>
+                                                                <div class="label"> Last Data Sent to iHMS</div>
+                                                                <div class="value timestamp">{{selectedBarcodeDetails?.lastSendDateTime || 'N/A'}}</div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <!-- Total Counts -->
+                                                        <div class="transfer-stats">
+                                                            <div class="mb-3">
+                                                                <div class="label">Total Performed Received Count</div>
+                                                                <div class="value">
+                                                                    <span class="badge badge-count badge-total">{{selectedBarcodeDetails?.totalReceivedCount || '0'}}</span>
+                                                                </div>
+                                                            </div>
+                                                            <div>
+                                                                <div class="label">Total Data send to iHMS</div>
+                                                                <div class="value">
+                                                                    <span class="badge badge-count badge-total">{{selectedBarcodeDetails?.totalSendCount || '0'}}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <!-- Today's Counts -->
+                                                        <div class="transfer-stats">
+                                                            <div class="mb-3">
+                                                                <div class="label">Today's Received Count</div>
+                                                                <div class="value">
+                                                                    <span class="badge badge-count badge-today">{{selectedBarcodeDetails?.todaysReceivedCount || '0'}}</span>
+                                                                </div>
+                                                            </div>
+                                                            <div>
+                                                                <div class="label">Today's Data Sent to iHMS</div>
+                                                                <div class="value">
+                                                                    <span class="badge badge-count badge-today">{{selectedBarcodeDetails?.todaysSendCount || '0'}}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                            </ngx-datatable-row-detail>
+                        </ngx-datatable>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asset Report Summary Section -->
+    <div class="row mt-4 mb-5">
+        <div class="col-lg-12">
+            <div class="card list-card box2">
+                <div class="card">
+                    <div class="card-header py-3">
+                        <h4 class="mb-0 text-primary">
+                            <i class="fas fa-chart-pie me-2"></i>
+                            Asset Report Summary
+                        </h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <!-- Loading or Error State -->
+                            <div *ngIf="loading" class="list-group-item py-3 px-4">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                            <div *ngIf="!loading && errorMessage" class="list-group-item py-3 px-4 text-danger">
+                                {{ errorMessage }}
+                            </div>
+                            <!-- Debug: No Data -->
+                            <div *ngIf="!loading && !errorMessage && !reportAssetConditionData"
+                                class="list-group-item  py-3 px-4 text-warning">
+                                No data available
+                            </div>
+
+                            <!-- Level 1: Asset Installed -->
+                            <div *ngIf="!loading && reportAssetConditionData && reportAssetConditionData.totalAssets"
+                                class="list-group-item d-flex align-items-center py-3 px-2 level-1">
+                            <!-- <span class="number">1.</span> -->
+                                <span class="fs-2 ms-2">Total {{ reportAssetConditionData.totalAssets.assetStatus }}</span>
+                                <span class="badge-container">
+                                    <span class="badge bg-primary rounded-pill fs-6">{{ 
+                                        reportAssetConditionData.totalAssets.totalCount }}</span>
+                                    <!-- <i class="fas fa-chevron-down ms-2"></i>-->
+                                </span>
+                            </div>
+
+                            <!-- Level 2: LIS Support Breakdown (Lis Not Supported) -->
+                            <div *ngIf="reportAssetConditionData?.lisSupportBreakdown?.length"
+                                [@expandCollapse]="'expanded'" class="level-2">
+                                <ng-container *ngFor="let lis of reportAssetConditionData?.lisSupportBreakdown; let i = index">
+                                    <div *ngIf="lis.assetStatus.toLowerCase() !== 'lis supported'"
+                                        class="list-group-item d-flex align-items-center py-3 px-4">
+                                        <!--<span class="number">2.{{ i + 1 }}.</span> -->
+                                        <span class="number">•</span>
+                                        <span class="fs-3 ms-2">{{ lis.assetStatus }}</span>
+                                        <span class="badge-container">
+                                            <span class="badge bg-primary rounded-pill  fs-6">{{ lis.totalCount }}</span>
+                                        </span>
+                                    </div>
+                                </ng-container>
+                            </div>
+
+                            <!-- Level 2: LIS Support Breakdown (Lis Supported) -->
+                            <div *ngIf="reportAssetConditionData?.lisSupportBreakdown?.length"
+                                [@expandCollapse]="'expanded'" class="level-2">
+                                <ng-container *ngFor="let lis of reportAssetConditionData?.lisSupportBreakdown; let i = index">
+                                    <div *ngIf="lis.assetStatus.toLowerCase() === 'lis supported'"
+                                        class="list-group-item d-flex align-items-center py-3 px-4">
+                                        <!-- <span class="number">2.{{ i + 1 }}.</span> -->
+                                        <span class="number">•</span>
+                                        <span class="fs-3 ms-2">{{ lis.assetStatus }}</span>
+                                        <span class="badge-container">
+                                            <span class="badge bg-primary rounded-pill left fs-6">{{ lis.totalCount }}</span>
+                                            <!-- <i class="fas fa-chevron-down ms-2"></i>-->
+                                        </span>
+                                    </div>
+
+                                    <!-- Level 3: WIP Status (shown only for Lis Supported) -->
+                                    <div *ngIf="hasLisSupported && lis.assetStatus.toLowerCase() === 'lis supported' && reportAssetConditionData?.wipStatus?.length"
+                                        [@expandCollapse]="'expanded'" class="nested-level-3">
+                                        <div *ngFor="let wip of reportAssetConditionData?.wipStatus"
+                                            class="list-group-item d-flex align-items-center py-2 px-3">
+                                             <span class="bullet2"><b>>></b></span> 
+                                            <span class="fs-4 ms-2">{{ wip.assetStatus }}</span>
+                                            <span class="badge-container">
+                                                <span class="badge rounded-pill fs-6"
+                                                    [ngClass]="wip.assetStatus.toLowerCase() === 'not functional' ? 'bg-info' : 'bg-success'">{{ 
+                                                    wip.totalCount }}</span>
+                                               <!--<i *ngIf="wip.assetStatus.toLowerCase() === 'not functional'"
+                                                    class="fas fa-chevron-down ms-2"></i>-->
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Level 4: Condition Breakdown (shown only for Not Work In Progress) -->
+                                    <div *ngIf="hasNotWorkInProgress && lis.assetStatus.toLowerCase() === 'lis supported' && reportAssetConditionData?.conditionBreakdown?.length"
+                                        [@expandCollapse]="'expanded'" class="nested-level-4">
+                                        <div *ngFor="let condition of reportAssetConditionData?.conditionBreakdown"
+                                            class="list-group-item d-flex align-items-center py-2 px-3">
+                                            <!--<span class="bullet">•</span> -->
+
+                                            <span class="number no">*</span>
+                                            <span class="fs-5 ms-2">{{ condition.assetStatus }}</span>
+                                            <span class="badge-container">
+                                                <span class="badge bg-success rounded-pill fs-6" style="cursor: pointer;"
+                                                    (click)="showDetails('Asset Condition', condition)">{{ 
+                                                    condition.totalCount }}</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Modal -->
+    <div class="modal fade show d-block" *ngIf="showDetailsModal" tabindex="-1" aria-hidden="true"
+        style="background:rgba(0, 0, 0, 0.532);">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h1 class="modal-title fs-3 text-center w-100">{{selectedModalType | titlecase}} Details</h1>
+                    <button type="button" class="btn-close" (click)="closeModal()"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Table Controls -->
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="d-flex align-items-center">
+                                <label class="me-2">Show</label>
+                                <select class="form-select w-auto" [(ngModel)]="hospitalEntriesPerPage">
+                                    <option value="10">10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                <label class="ms-2">entries</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4 ms-auto">
+                            <div class="search-box">
+                                <!-- <i class="fas fa-search position-absolute ps-1" style="top: 50%; transform: translateY(-50%);"></i> -->
+                                <input type="text" class="form-control ps-5" placeholder="Search..."
+                                    (input)="updateFilter($event)">
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- Loading Spinner -->
+                    <div *ngIf="detailsLoading" class="text-center my-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+    
+                    <!-- Asset Condition List -->
+                    <div *ngIf="!detailsLoading && selectedModalType === 'Asset Condition'" class="table-responsive">
+                        <ngx-datatable class="bootstrap text-center" [rows]="filteredAssetConditionDetails"
+                            [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" [rowHeight]="'auto'"
+                            [limit]="hospitalEntriesPerPage" [loadingIndicator]="detailsLoading" [scrollbarH]="true"
+                            [scrollbarV]="false" [reorderable]="true" [sorts]="[{prop: 'hospitalName', dir: 'asc'}]"
+                            [count]="filteredAssetConditionDetails.length || 0" [offset]="hospitalCurrentPage - 1"
+                            (page)="onHospitalPageChange($event)" (sort)="onSort($event)">
+    
+                            <!-- Hospital Name Column -->
+                            <ngx-datatable-column name="Hospital Name" prop="hospitalName" [width]="200" [resizeable]="true"
+                                headerClass="text-center fw-bold" cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="fw-medium">{{row.hospitalName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <!-- Phase Name Column -->
+                            <!-- <ngx-datatable-column name="Phase" prop="phaseName" [width]="100" [resizeable]="true"
+                                    headerClass="text-center fw-bold" cellClass="text-center" [sortable]="true">
+                                    <ng-template let-row="row" ngx-datatable-cell-template>
+                                        <span>{{row.phaseName}}</span>
+                                    </ng-template>
+                                </ngx-datatable-column> -->
+    
+                            <!-- Zone Column -->
+                            <ngx-datatable-column name="Zone" prop="zoneName" [width]="100" [resizeable]="true"
+                                headerClass="text-center fw-bold" cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span>{{row.zoneName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <!-- District Column -->
+                            <ngx-datatable-column name="District" prop="districtName" [width]="150" [resizeable]="true"
+                                headerClass="text-center fw-bold" cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span>{{row.districtName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <!-- Block Column -->
+                            <ngx-datatable-column name="Block" prop="blockName" [width]="150" [resizeable]="true"
+                                headerClass="text-center fw-bold" cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span>{{row.blockName}}</span>
+                                </ng-template>
+                            </ngx-datatable-column>
+    
+                            <!-- Asset Count Column -->
+                            <ngx-datatable-column name="Asset Count" prop="assetCount" [width]="100" [resizeable]="true"
+                                headerClass="text-center fw-bold" cellClass="text-center" [sortable]="true">
+                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                    <span class="text-primary hover-opacity">
+                                        {{row.assetCount}}
+                                    </span>
+                                </ng-template>
+                            </ngx-datatable-column>
+                        </ngx-datatable>
+                    </div>
+    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

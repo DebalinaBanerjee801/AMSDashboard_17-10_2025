@@ -1,0 +1,423 @@
+/* Main Container Styles */
+.dashboard-container {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+  min-height: calc(100vh - 60px);
+  padding: 0.5rem 1rem; /* Further reduced padding */
+}
+
+/* Card Base Styles */
+/* .card {
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04); 
+  background-color: rgba(255, 255, 255, 0.98);
+  border-radius: 8px; 
+} */
+
+/* Main Header Card Styles */
+.main-header-card {
+  background: linear-gradient(to right, #ffffff, #f8fbff);
+  border-bottom: 1px solid #e3f2fd; /* Thinner border */
+}
+
+.main-header-card .card-header {
+  border-bottom: none;
+  padding: 0.5rem; /* Further reduced padding */
+  color: #fff;
+}
+
+/* Header Icon Styles */
+.header-icon-wrapper {
+  width: 25px; /* Smaller icon wrapper */
+  height: 25px;
+  /* background: linear-gradient(45deg, #007ee6, #64b5f6); */
+  border-radius: 15px; /* Smaller border-radius */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-icon-wrapper i {
+  color: white;
+  font-size: 1rem; /* Smaller icon */
+}
+
+.header-title {
+  color: #ffffff;
+  font-size: 22px;
+  /* font-weight: 600; */
+  /* font-size: 0.9rem; Smaller font size */
+}
+
+/* Date Picker Styles */
+.date-picker-wrapper {
+  background-color: #f8fbff;
+  padding: 0.3rem 0.5rem; /* Further reduced padding */
+  border-radius: 8px;
+  border: 1px solid #e3f2fd;
+}
+
+.date-label {
+  color: #1976d2;
+  font-weight: 500;
+  font-size: 0.8rem; /* Smaller font size */
+}
+
+.custom-date-picker {
+  width: 150px; /* Further reduced width */
+}
+
+.custom-date-input {
+  background-color: white;
+  border: 1px solid #e3f2fd; /* Thinner border */
+  border-radius: 6px; /* Smaller border-radius */
+  color: #1976d2;
+  font-size: 0.8rem; /* Smaller font size */
+  padding: 0.3rem 0.6rem; /* Further reduced padding */
+  padding-right: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.custom-date-input:focus {
+  border-color: #64b5f6;
+  box-shadow: 0 0 0 1px rgba(33, 150, 243, 0.1); /* Thinner shadow */
+  outline: none;
+}
+
+.date-picker-icon {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #2196f3;
+  pointer-events: none;
+  font-size: 0.9rem; /* Smaller icon */
+}
+
+/* Custom Date Input Calendar Icon */
+.custom-date-input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: pointer;
+}
+
+/* Summary Cards */
+
+/* .summary-card {
+  border-radius: 6px; 
+  overflow: hidden;
+  padding: 0.5rem; 
+} */
+
+.summary-icon {
+  width: 50px; /* Smaller icon */
+  height: 50px;
+  object-fit: contain;
+}
+
+/* Tech Status Cards */
+.tech-status-card {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  /* max-width: 200px;
+  min-width: 220px; */
+  transform: scale(0.85);
+  transform-origin: center;
+  background-color: #d3f7f8;
+}
+
+.tech-status-card .card-body {
+  padding: 1.75rem !important;
+}
+
+.tech-status-card:hover {
+  transform: scale(0.87);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(145deg, #ffffff, #f0f7ff);
+}
+
+.tech-status-card .icon-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.tech-status-card:hover .icon-circle {
+  transform: scale(1.1);
+}
+
+.tech-status-card .tech-icon {
+  font-size: 75px;
+  color: #2196f3;
+}
+
+.tech-status-title {
+  font-size: 14px;
+
+  color: #272e38;
+
+  line-height: 3.2;
+}
+
+.bg-light-warning {
+  background-color: rgba(255, 193, 7, 0.15);
+}
+
+.bg-light-info {
+  background-color: rgba(33, 150, 243, 0.15);
+}
+
+.bg-light-success {
+  background-color: rgba(76, 175, 80, 0.15);
+}
+
+.bg-light-primary {
+  background-color: rgba(63, 81, 181, 0.15);
+}
+
+/* Tech Status Container */
+.tech-status-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.summary-card .text-muted {
+  color: #2c3e50 !important;
+  font-weight: 600;
+  font-size: 0.8rem; /* Smaller font size */
+}
+
+.count-number {
+  font-size: 1.5rem; /* Smaller font size */
+  font-weight: 600;
+  color: #ffb400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.count-number:hover {
+  color: #ff9800;
+  transform: scale(1.05);
+}
+
+/* List Cards */
+.list-card {
+  margin-bottom: 0.8rem; /* Reduced margin */
+  border: none !important;
+  border-radius: 6px; /* Smaller border-radius */
+}
+
+.list-card .card-header {
+  padding: 0.5rem; /* Further reduced padding */
+  border-bottom: none;
+  backdrop-filter: blur(5px);
+}
+
+.list-card .card-header h5 {
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 1.2rem; /* Smaller font size */
+}
+
+.list-group-item {
+  padding: 0.5rem 0.8rem; /* Further reduced padding */
+  background: linear-gradient(to right, #d1e4ff, #c9fbf9);
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03); /* Thinner border */
+  transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+  background: linear-gradient(to right, #f8fbff, #f0f7ff);
+  transform: translateX(2px); /* Smaller transform */
+}
+
+.list-group-item:first-child {
+  border-top: none;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+/* Badge Styles */
+.badge {
+  padding: 0.3rem 0.8rem; /* Further reduced padding */
+  border-radius: 6px; /* Smaller border-radius */
+  font-size: 0.8rem; /* Smaller font size */
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.badge-primary {
+  background: linear-gradient(45deg, #2196f3, #64b5f6) !important;
+  box-shadow: 0 1px 3px rgba(33, 150, 243, 0.2);
+}
+
+.badge.bg-primary {
+  background-color: #4a90e2 !important;
+}
+
+.card-title {
+  color: #546e7a;
+  font-size: 0.8rem; /* Smaller font size */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem; /* Reduced margin */
+}
+
+/* Text Styles */
+.text-primary {
+  color: #4a90e2 !important;
+}
+
+.text-muted {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Loading Spinner */
+.spinner-border {
+  width: 2rem; /* Smaller spinner */
+  height: 2rem;
+  color: #4a90e2 !important;
+}
+
+/* Date Picker */
+.date-picker {
+  min-width: 180px; /* Further reduced width */
+}
+
+.date-picker input[type="date"] {
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 4px; /* Smaller border-radius */
+  padding: 0.3rem 0.6rem; /* Further reduced padding */
+  font-size: 0.8rem; /* Smaller font size */
+  width: 100%;
+}
+
+.date-picker input[type="date"]::-webkit-datetime-edit {
+  color: #2c3e50;
+}
+
+.date-picker input[type="date"]:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 0.1rem rgba(74, 144, 226, 0.25); /* Thinner shadow */
+  outline: none;
+}
+
+.date-picker-icon {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #4a90e2;
+  pointer-events: none;
+}
+
+.card_header {
+  background-color: #3f31cf !important;
+}
+.box2 {
+  border-radius: 20px;
+  border: 1px solid #2b7bdb;
+  background: #f5f4ff;
+}
+
+
+/*  */
+
+.card {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid #e9ecef;
+  transition: background-color 0.2s ease;
+}
+
+.level-1 {
+  background-color: #ffffff; /* White for Level 1 */
+}
+
+.level-2 {
+  background-color: #f8f9fa; /* Light gray for Level 2 */
+  margin-left: 15px;
+}
+
+.nested-level-3 {
+  background-color: #f1f3f5; /* Slightly lighter for Level 3 */
+  margin-left: 35px; /* Align under Level 2 text, after numbering */
+}
+
+.nested-level-4 {
+  background-color: #e9ecef; /* Even lighter for Level 4 */
+  margin-left: 50px; /* Align under Level 3 text, after bullet */
+}
+
+.badge-container {
+  display: flex;
+  align-items: center;
+  margin-left: auto; /* Push to the right */
+}
+
+.badge {
+  min-width: 60px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 14px;
+  color: #fff;
+}
+
+.fa-chevron-down {
+  font-size: 1.1rem;
+  color: #6c757d; /* Match secondary badge */
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+.number {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  min-width: 40px; /* Align numbering */
+}
+
+.bullet {
+  font-size: 1.1rem;
+  color: #333;
+  min-width: 40px; /* Align bullets */
+}
+
+.text-primary {
+  color: #007bff !important;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
+
+.text-warning {
+  color: #ffc107 !important;
+}

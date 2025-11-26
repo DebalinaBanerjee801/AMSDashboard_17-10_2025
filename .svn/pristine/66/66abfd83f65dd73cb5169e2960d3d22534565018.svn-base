@@ -1,0 +1,23 @@
+::ng-deep .ngx-datatable.bootstrap .datatable-footer {
+  display: block !important;
+  background: rgb(142, 141, 141);
+  border-top: 1px solid #ccc;
+}
+
+::ng-deep datatable-header .datatable-row-center {
+  background: #0c47ba;
+  color: white;
+}
+
+#dicomViewer {
+  width: 512px;
+  height: 512px;
+  background-color: black;
+  position: relative;
+  touch-action: none; /* prevent interference on touchpad or touchscreen */
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}

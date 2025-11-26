@@ -1,0 +1,29 @@
+@media screen and (min-device-width: 1440px) and (max-device-width: 1366px) { 
+
+
+     .logo{font-size: 25px;}
+
+
+     .navbar-expand-lg .navbar-collapse {
+    display: flex!important;
+    flex-basis: auto;
+    justify-content: center;
+}
+ @media screen and (min-device-width: 1200px) and (max-device-width: 1365px) { 
+
+
+     .logo{font-size: 25px;}
+
+      svg {
+    vertical-align: middle;
+    display: none;
+}
+
+.navbar-nav .nav-item {
+ flex-direction: column;
+    justify-content: center;
+    padding: 0 0.4em;
+}
+    /* STYLES HERE */
+}
+

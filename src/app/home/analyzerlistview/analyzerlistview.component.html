@@ -1,0 +1,190 @@
+<div class="page-wrapper">
+    <div class="page-body">
+        <div class="container-xl">
+            <h2 class="page-title mb-2 d-flex justify-content-center">
+                <span class="green_font">Analyzer</span>
+            </h2>
+            <div class="row row-deck row-cards">
+                <div class="col-12">
+                    <form class="w-100">
+                        <!-- <div class="card card_bottom">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-xl-3">
+                                        <div class="mb-3">
+                                            <label class="form-label"> Name</label>
+
+                                            <input type="text" class="form-control" name="">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3">
+                                        <div class="mb-3">
+                                            <label class="form-label"> User Name</label>
+
+                                            <input type="text" class="form-control" name="">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3">
+                                        <div class="mb-3">
+                                            <label class="form-label"> Email</label>
+
+                                            <input type="text" class="form-control" name="">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3">
+                                        <div class="mb-3">
+                                            <label class="form-label"> Mobile No</label>
+
+                                            <input type="text" class="form-control" name="">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3">
+                                        <div class="mb-3">
+                                            <label class="form-label"> Password</label>
+
+                                            <input type="password" class="form-control" name="">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-9 text-end mt-3  ">
+                                        <button type="button" class="btn btn-info btn-md">
+                                            Submit
+
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                        <div class="card card_top mt-4 mb-4">
+                            <div class="card-body">
+                                <h3 class="card-title border-bottom pb-2 fw-bold">Analyzer List</h3>
+                                <div class="table-responsive">
+                                    <!-- <div *ngIf="loading">Loading analyzers...</div> -->
+                                    <table id="tabela" class="table table-striped datatable"
+                                        style="width:100%; border-spacing: 0 20px;">
+                                        <thead class="thead">
+                                            <tr class="border_none">
+                                                <th>Sl</th>
+                                                <th>Hospital</th>
+                                                <th style="display: none;">Hospital Code</th>
+                                                <th>Analyzer</th>
+                                                <th>Module</th>
+                                                <th style="display: none;">Type Id</th>
+                                                <th style="display: none;">Hospital Id</th>
+                                                <th>Communication Path</th>
+                                                <th>Storage Path</th>
+                                                <th>Error Path</th>
+                                                <th>Protocol Path</th>
+                                                <th>Department Path</th>
+                                                <th>Barcode</th>
+                                                <th>Created By</th>
+                                                <th>Created Date</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let analyzer of analyzers;">
+                                                <td>{{analyzer.analyzer_ID}}</td>
+                                                <td>{{analyzer.name_of_Hospital}}</td>
+                                                <td style="display: none;">{{analyzer.hospital_Code}}</td>
+                                                <td>{{analyzer.name_of_Analyzer}}</td>
+                                                <td>{{analyzer.module}}</td>
+                                                <td style="display: none;">{{analyzer.type_ID}}</td>
+                                                <td style="display: none;">{{analyzer.hospital_ID}}</td>
+                                                <td>{{analyzer.communication_Path}}</td>
+                                                <td>{{analyzer.storage_Path}}</td>
+                                                <td>{{analyzer.error_Path}}</td>
+                                                <td>{{analyzer.protocol}}</td>
+                                                <td>{{analyzer.department}}</td>
+                                                <td>{{analyzer.barcode}}</td>
+                                                <td>{{analyzer.created_By}}</td>
+                                                <td>{{analyzer.created_Date | date: 'short'}}</td>
+                                                <!-- Actions Below -->
+                                                <td>
+                                                    <i class="fa-regular fa-pen-to-square mx-2" data-bs-toggle="modal"
+                                                        data-bs-target="#AnalyzerFormModal"
+                                                        style="color:#12057c; font-size: 15px;"
+                                                        (click)="getAnalyzer(analyzer.analyzer_ID)">
+                                                    </i>
+                                                    <!-- <i class="fa-solid fa-eye mx-1"
+                                                        style="color:#061df8; font-size: 15px;">
+                                                    </i> -->
+                                                    <i class="fa-solid fa-trash mx-2"
+                                                        style="color:#ba0505; font-size: 15px;" (click)="deleteAnalyzer(analyzer.analyzer_ID)">
+                                                    </i>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer footer-transparent d-print-none ">
+        <div class="container-xl">
+            <div class="row text-center align-items-center justify-content-center">
+                <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                    <p>Copyright &copy; 2024 <a href=".html" class="link-secondary text-light">WBCADC</a>. All rights
+                        reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="AnalyzerFormModal" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-3 text-center" id="AnalyzerFormModalLabel">Analyzer</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="AnalyzerName" class="col-form-label">Name:</label>
+                        <input type="text" class="form-control" [ngClass]="{'border-danger': !validateBorder}"   name="AnalyzerName"
+                            [(ngModel)]="analyzer.analyzerName" (change)="validateAnalyzer(analyzer.analyzerName)">
+                    </div>
+                    <div class="mb-3">
+                        <label for="Communication" class="col-form-label">Communication:</label>
+                        <input type="text" class="form-control" name="Communication"
+                            [(ngModel)]="analyzer.communicationPath">
+                    </div>
+                    <div class="mb-3">
+                        <label for="Storage" class="col-form-label">Storage:</label>
+                        <input type="text" class="form-control" name="Storage" [(ngModel)]="analyzer.storagePath">
+                    </div>
+                    <div class="mb-3">
+                        <label for="Error" class="col-form-label">Error:</label>
+                        <input type="text" class="form-control" name="Error" [(ngModel)]="analyzer.errorPath">
+                    </div>
+                    <div class="mb-3">
+                        <label for="Protocol" class="col-form-label">Protocol:</label>
+                        <input type="text" class="form-control" name="Protocol" [(ngModel)]="analyzer.protocol">
+                    </div>
+                    <div class="mb-3">
+                        <label for="Department" class="col-form-label">Department:</label>
+                        <input type="text" class="form-control" name="Department" [(ngModel)]="analyzer.department">
+                    </div>
+                    <div class="mb-3">
+                        <label for="Barcode" class="col-form-label">Barcode:</label>
+                        <input type="text" class="form-control" name="Barcode" [(ngModel)]="analyzer.barcode">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-info" (click)="updateAnalyzer()">{{analyzer.analyzerId ? 'Update' : '' || 'Add'}}</button>
+            </div>
+        </div>
+    </div>
+</div>

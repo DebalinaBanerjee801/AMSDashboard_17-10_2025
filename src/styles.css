@@ -1,0 +1,261 @@
+/* styles.css */
+
+/* Import FontAwesome for pagination icons */
+/* @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css'); */
+
+@import url("~@fortawesome/fontawesome-free/css/all.min.css");
+
+/* Enhanced ngx-datatable styles for modern look */
+
+h6 {
+  font-size: 14px !important;
+}
+.fs-6 {
+  font-size: 1.1rem !important;
+}
+.ngx-datatable.bootstrap {
+  font-size: 14px !important;
+  background: #fff;
+  border: 1px solid #dee2e6 !important; /* Add table border */
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  height: calc(100vh - 300px);
+  overflow-y: scroll;
+}
+.ngx-datatable *,
+.ngx-datatable *:before,
+.ngx-datatable *:after {
+  text-wrap: wrap;
+}
+/* Header styling */
+.ngx-datatable.bootstrap .datatable-header {
+  background-color: #2b7bdb !important; /* Consistent with component CSS */
+  height: 48px !important;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid #dee2e6 !important;
+  border-bottom: 1px solid #dee2e6 !important;
+}
+
+.ngx-datatable.bootstrap .datatable-header .datatable-row-center {
+  background: #2b7bdb !important;
+  color: white;
+}
+
+.ngx-datatable.bootstrap .datatable-header-cell {
+  color: #fff !important;
+  font-weight: 500 !important;
+  font-size: 0.85rem !important; /* Match component CSS */
+  padding: 8px 12px !important; /* Match component CSS */
+  vertical-align: middle !important;
+  border-right: 1px solid #dee2e6 !important; /* Vertical grid lines */
+  border-bottom: 1px solid #dee2e6 !important;
+}
+
+.ngx-datatable.bootstrap .datatable-header-cell:last-child {
+  border-right: none !important;
+}
+
+/* Body styling */
+.ngx-datatable.bootstrap .datatable-body {
+  border-top: 1px solid #dee2e6 !important;
+}
+
+.ngx-datatable.bootstrap .datatable-body-row {
+  border-bottom: 1px solid #dee2e6 !important; /* Horizontal grid lines */
+  vertical-align: middle !important;
+  transition: background 0.2s;
+}
+
+.ngx-datatable.bootstrap .datatable-body-row:last-child {
+  border-bottom: none !important;
+}
+
+.ngx-datatable.bootstrap .datatable-body-row:hover {
+  background-color: #f5f5f5 !important; /* Row hover effect */
+}
+
+.ngx-datatable.bootstrap .datatable-body-cell {
+  border-right: 1px solid #dee2e6 !important; /* Vertical grid lines */
+  border-bottom: 1px solid #dee2e6 !important; /* Horizontal grid lines */
+  padding: 0.5rem 0.75rem !important; /* Match component CSS */
+  font-size: 0.875rem !important; /* Match component CSS */
+}
+
+.ngx-datatable.bootstrap .datatable-body-cell:last-child {
+  border-right: none !important;
+}
+
+/* Footer styling */
+.ngx-datatable.bootstrap .datatable-footer {
+  background-color: #f8f9fa !important;
+  color: #666666 !important;
+  border-top: 1px solid #e0e0e0 !important;
+  border-radius: 0 0 8px 8px;
+  font-size: 0.95rem !important;
+  padding: 6px 8px !important; /* Match component CSS */
+  display: block !important;
+}
+
+/* Pagination styling */
+.ngx-datatable.bootstrap .datatable-footer .datatable-pager {
+  margin: 0 8px !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.ngx-datatable.bootstrap .datatable-footer .datatable-pager ul {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.ngx-datatable.bootstrap .datatable-footer .datatable-pager li {
+  margin: 0 2px !important;
+}
+
+.ngx-datatable.bootstrap .datatable-footer .datatable-pager a {
+  color: #2b7bdb !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  line-height: 24px !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  transition: all 0.2s ease !important;
+  font-size: 0.85rem !important;
+  background: #ffffff !important;
+  border: 1px solid #dee2e6 !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  text-align: center !important;
+}
+
+.ngx-datatable.bootstrap .datatable-footer .datatable-pager .active a {
+  background-color: #2b7bdb !important;
+  color: white !important;
+  border-color: #2b7bdb !important;
+}
+
+.ngx-datatable.bootstrap .datatable-footer .datatable-pager a:hover {
+  background-color: #e9ecef !important;
+  color: #2b7bdb !important;
+  border-color: #2b7bdb !important;
+}
+
+.ngx-datatable.bootstrap .datatable-footer .datatable-pager li.disabled a {
+  color: #6c757d !important;
+  background-color: #f8f9fa !important;
+  border-color: #dee2e6 !important;
+  cursor: not-allowed !important;
+}
+
+/* Pagination icons with FontAwesome */
+.ngx-datatable.bootstrap .datatable-pager .datatable-icon-left::before {
+  content: "\f053" !important; /* FontAwesome chevron-left */
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+}
+
+.ngx-datatable.bootstrap .datatable-pager .datatable-icon-right::before {
+  content: "\f054" !important; /* FontAwesome chevron-right */
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+}
+
+.ngx-datatable.bootstrap .datatable-pager .datatable-icon-prev::before {
+  content: "\f048" !important; /* FontAwesome angle-double-left */
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+}
+
+.ngx-datatable.bootstrap .datatable-pager .datatable-icon-skip::before {
+  content: "\f051" !important; /* FontAwesome angle-double-right */
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+}
+
+/* Page size dropdown */
+.ngx-datatable.bootstrap .datatable-pager .select {
+  padding: 6px 10px !important;
+  border-radius: 4px !important;
+  border: 1px solid #e3e3e6 !important;
+  background: #fff !important;
+  color: #2b7bdb !important;
+  font-size: 1rem !important;
+  margin-left: 8px !important;
+}
+
+.ngx-datatable.bootstrap .datatable-pager .pager li span {
+  color: #666666 !important;
+  font-size: 0.85rem !important;
+}
+
+/* Additional styles */
+.ngx-datatable.bootstrap .datatable-row-detail {
+  background-color: #f8f9fa !important;
+  padding: 1rem !important;
+  border-radius: 0 0 8px 8px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+.details-list .detail-item {
+  display: flex !important;
+  margin-bottom: 0.75rem !important;
+  align-items: center !important;
+}
+
+.detail-item .label {
+  min-width: 120px !important;
+  font-weight: 500 !important;
+  color: #495057 !important;
+}
+
+.detail-item .value {
+  color: #212529 !important;
+}
+
+.badge.rounded-pill {
+  padding: 4px !important;
+  font-size: 0.85rem !important;
+}
+
+/* NG Select dropdown arrow */
+.ng-select .ng-arrow-wrapper span {
+  display: none !important;
+}
+
+.ng-select .ng-arrow-wrapper::after {
+  content: "\f107" !important; /* FontAwesome angle-down */
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+  font-size: 1.1rem !important;
+  color: #abafb4 !important;
+}
+
+.ng-select .ng-arrow-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2rem !important;
+}
+.box {
+  box-shadow: 1px 4px 9px 0px rgba(0, 0, 0, 0.45) !important;
+}
+
+.box_header {
+  background-color: #7fe1fa;
+}
+
+.box_header h5,
+.box_header2 h5 {
+  font-size: 16px;
+}
+.box_header2 {
+  background-color: #99eed8;
+}
+/* .datatable-row-detail {
+  height: 500px !important;
+} */

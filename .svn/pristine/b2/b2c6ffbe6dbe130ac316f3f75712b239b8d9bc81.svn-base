@@ -1,0 +1,172 @@
+<div class="page-wrapper">
+    <div class="page-body">
+        <div class="container-xl">
+            <h1 class="page-title mb-3 px-3 fs-2 d-flex justify-content-center">
+                <span>Report Area</span>
+            </h1>
+            <div class="row row-deck row-cards">
+                <div class="col-12">
+                    <div class="w-100">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-xl-3 mb-3">
+                                        <label for="District" class="form-label">District(s): </label>
+                                        <div class="custom-ng-select-wrapper">
+                                            <ng-select [items]="districts" name="districtId" bindLabel="districtName"
+                                                [(ngModel)]="districtSelected" [multiple]="true"
+                                                (change)="FilterHospitals()">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label for="HospitalType" class="form-label">Hospital Type: </label>
+                                        <div class="custom-ng-select-wrapper">
+                                            <ng-select [items]="hospitalTypes" name="HospitalType" bindLabel="typeName"
+                                                [(ngModel)]="hospitalTypeSelected" [multiple]="true"
+                                                (change)="FilterHospitals()">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label for="Hospital" class="form-label">Hospital(s): </label>
+                                        <div class="custom-ng-select-wrapper">
+                                            <ng-select [items]="hospitals" name="Hospital" bindLabel="hospitalName"
+                                                [(ngModel)]="hospitalSelected" [multiple]="true">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label class="form-label">Device: </label>
+                                        <select [(ngModel)]="deviceSelected" class="form-select">
+                                            <option value=""></option>
+                                            <option value="Analyzer">Analyzer</option>
+                                            <option value="Non-Analyzer">Non-Analyzer</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label class="form-label">Category: </label>
+                                        <select [(ngModel)]="categorySelected" class="form-select">
+                                            <option value=""></option>
+                                            <option *ngFor="let c of reportCategory" [value]="c.categoryName">
+                                                {{c.categoryName}}
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-xl-9 mb-3 text-end">
+                                        <br>
+                                        <!-- <div class=" d-flex justify-content-end"> -->
+                                        <button class="btn btn-info btn mt-2" (click)="generateDeviceList()">Generate</button>
+                                    </div>
+                                <!-- </div> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mt-3 mb-3">
+                            <div class="card-body">
+                                <div class=" mx-2 mb-2">
+                                    <!-- <h3 class="card-title pb-2 fw-bold">List</h3> -->
+                                    <div class="row">
+                                        <!-- <div class="col-xl-6 mb-3">
+                                            <button class="btn btn-info btn mt-2"
+                                                (click)="FilterRecord()">Filter</button>
+                                        </div> -->
+                                        <div class="col-xl-12 mb-2 text-end">
+                                            <button class="btn-success btn mt-2" (click)="exportToExcel()"
+                                                [disabled]="!filteredDevicesList.length">
+                                                Export
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="d-flex align-items-center">
+                                            <label class="me-2 mb-0" for="Entries"></label>
+                                            <select class="form-select w-auto" [(ngModel)]="devicelimit" name="Entries">
+                                                <option *ngFor="let n of [5,10,20,50,100]" [value]="n">{{n}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <!-- <span class="input-group-text input-group-text-sm"><i class="fa fa-search"></i>
+                                            <input type="text" class="form-control-sm mx-2" placeholder="Search..."
+                                                (input)="updateFilter($event)" />
+                                        </span> -->
+                                    </div>
+
+                                    <ngx-datatable class="table table-striped bootstrap text-center"
+                                        [rows]="filteredDevicesList" [columnMode]="'force'" [headerHeight]="50"
+                                        [footerHeight]="50" [rowHeight]="'auto'" [limit]="devicelimit">
+
+                                        <ngx-datatable-column name="Sl" [width]="50" headerClass="text-center"
+                                            cellClass="text-center">
+                                            <ng-template let-row="row" let-rowIndex="rowIndex"
+                                                ngx-datatable-cell-template>
+                                                {{ rowIndex + 1 }}
+                                            </ng-template>
+                                        </ngx-datatable-column>
+
+                                        <ngx-datatable-column name="Hospital" prop="hospitalName"
+                                            headerClass="text-center" cellClass="text-center"></ngx-datatable-column>
+
+                                        <ngx-datatable-column name="Barcode" prop="barcode" headerClass="text-center"
+                                            cellClass="text-center"></ngx-datatable-column>
+
+                                        <ngx-datatable-column name="Device" prop="deviceName" headerClass="text-center"
+                                            cellClass="text-center"></ngx-datatable-column>
+                                        
+                                        <ngx-datatable-column name="Department" prop="departmentName" headerClass="text-center"
+                                            cellClass="text-center"></ngx-datatable-column>
+                                        
+                                        <ngx-datatable-column name="Asset" prop="assetName" headerClass="text-center"
+                                            cellClass="text-center"></ngx-datatable-column>
+
+                                        <!-- checkbox -->
+                                        <ngx-datatable-column *ngIf="false" headerClass="text-center" cellClass="text-center">
+                                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                                <input type="checkbox" class="checkbox" [(ngModel)]="row.hasCategory" />
+                                            </ng-template>
+                                        </ngx-datatable-column>
+
+                                        <!-- Select -->
+                                        <ngx-datatable-column name="Category" headerClass="text-center" [width]="300" cellClass="text-center">
+                                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                                <ng-select [items]="reportCategory" name="categoryId" [appendTo]="'body'" bindLabel="categoryName"
+                                                    [(ngModel)]="row.selectedCategories" [multiple]="true" (change)="updateSelectCateg(row)">
+                                                </ng-select>
+                                            </ng-template>
+                                        </ngx-datatable-column>
+
+                                        <!-- Input -->
+                                        <ngx-datatable-column name="Remarks" headerClass="text-center" [width]="100"
+                                            cellClass="text-center">
+                                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                                <input type="text" class="form-control" [(ngModel)]="row.remarks"
+                                                    style="margin-top: 0" (change)="updateSelectRemarks(row)">
+                                            </ng-template>
+                                        </ngx-datatable-column>
+
+                                    </ngx-datatable>
+                                </div>
+                            </div>
+                            <div class="mt-3 mb-3 border-top">
+                                <div class="d-flex justify-content-end mx-3 mt-3 mb-2">
+                                    <button class="btn btn-info mx-2" type="button"
+                                        (click)="hanldeOnSubmit()"
+                                    >
+                                        Submit
+                                    </button>
+                                    <!-- <button class="btn btn-secondary mx-2" type="button"
+                                        (click)="hanldeOnCancel()"
+                                    >
+                                        Cancel
+                                    </button> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

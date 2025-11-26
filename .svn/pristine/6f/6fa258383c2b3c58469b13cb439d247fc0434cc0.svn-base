@@ -1,0 +1,576 @@
+<div class="page-wrapper">
+    <div class="page-body">
+        <div class="container-xl">
+            <h2 class="page-title mb-3 px-3 fs-3 d-flex justify-content-center">
+                <span>Grievance</span>
+            </h2>
+            <div class="row row-deck row-cards">
+                <div class="col-12">
+                    <div class="w-100">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <!-- <div class="col-xl-3 mb-3">
+                                        <label class="form-label">District(s): </label>
+                                        <div class="custom-ng-select-wrapper">
+                                            <ng-select [items]="districts" bindLabel="districtName"
+                                                bindValue="districtId" [(ngModel)]="districtIdSelect" [multiple]="true"
+                                                (change)="filterHospital()">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label for="HospitalType" class="form-label">Type(s): </label>
+                                        <div class="custom-ng-select-wrapper">
+                                            <ng-select [items]="hospitalTypes" bindLabel="typeName" bindValue="typeId"
+                                                [(ngModel)]="hospitalTypeIdSelect" [multiple]="true"
+                                                (change)="filterHospital()">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-3 mb-3">
+                                        <label class="form-label">Hospital(s): </label>
+                                        <div class="custom-ng-select-wrapper">
+                                            <ng-select [items]="hospitals" bindLabel="hospitalName"
+                                                bindValue="hospitalId" [(ngModel)]="hospitalIdSelect"
+                                                (click)="onChangeDeviceType()" [multiple]="false">
+                                            </ng-select>
+                                        </div>
+                                    </div> -->
+
+                                    <div class="col-xl-3 mb-3">
+                                        <label class="form-label">Hospital</label>
+                                        <input type="text" class="form-control" readonly="true"
+                                            [(ngModel)]="staffDetailsObj.staffHospitalName">
+                                    </div>
+
+                                    <div class="col-xl-3 mb-3">
+                                        <label class="form-label">Department</label>
+                                        <input type="text" class="form-control" readonly="true"
+                                            [(ngModel)]="staffDetailsObj.staffDepartmentName">
+                                    </div>
+
+                                    <!-- <div class="col-xl-3 mb-3">
+                                        <label class="form-label">Device Type: </label>
+                                        <select class="form-select" [(ngModel)]="deviceTypeSelect"
+                                            (change)="onChangeDeviceType()">
+                                            <option value="">--Select--</option>
+                                            <option value="Analyzer">Analyzer</option>
+                                            <option value="Non-Analyzer">Non-Analyzer</option>
+                                        </select>
+                                    </div> -->
+
+                                    <div class="col-xl-6 mb-3">
+                                        <label class="form-label">Device: </label>
+                                        <ng-select [items]="devices" [(ngModel)]="deviceSelect" [multiple]="true"
+                                            class="w-100" [placeholder]="'Please select device ...'">
+                                            <!-- [placeholder]="deviceTypeSelect ? 'Choose Device for ' + deviceTypeSelect : 'Select Hospital & Device Type First'" -->
+                                            <ng-template ng-header-tmp>
+                                                <div
+                                                    class="ng-select-header row fw-bold px-2 border-bottom border-dark">
+                                                    <!-- <div class="col-3 border-end border-dark">Id</div> -->
+                                                    <div class="col-5 border-end border-dark">Name</div>
+                                                    <div class="col-3 border-end border-secondary">Barcode</div>
+                                                    <div class="col-4">MakeName</div>
+                                                </div>
+                                            </ng-template>
+
+                                            <ng-template ng-option-tmp let-item="item">
+                                                <div class="row px-2 border-bottom border-secondary">
+                                                    <!-- <div class="col-3 border-end border-secondary">{{ item.deviceId }}
+                                                    </div> -->
+                                                    <div class="col-5 border-end border-secondary">{{ item.deviceName }}
+                                                    </div>
+                                                    <div class="col-3 border-end border-secondary">{{ item.barcode }}
+                                                    </div>
+                                                    <div class="col-3">{{ item.makeName }}</div>
+                                                </div>
+                                            </ng-template>
+
+                                            <ng-template ng-label-tmp let-item="item">
+                                                {{ item.deviceName }} — {{ item.barcode }}
+                                            </ng-template>
+                                        </ng-select>
+                                    </div>
+                                    <!-- *ngIf="showDeviceSection" -->
+                                    <div class="row">
+
+                                    </div>
+
+                                    <div class="col-xl-6 mb-3">
+                                        <label class="form-label">Grievance Title: </label>
+                                        <!-- <ng-select [items]="reportCategories" [appendTo]="'body'"
+                                            bindLabel="categoryName" [(ngModel)]="reportCategorySelect"
+                                            [multiple]="true" (change)="updateSelectCategory()">
+                                        </ng-select> -->
+                                        <input type="text" class="form-control" [(ngModel)]="grievanceTitle"
+                                            placeholder="Enter Grievance Title ...">
+                                    </div>
+
+                                    <div class="col-xl-6 mb-3">
+                                        <label class="form-label">Problem Details (if any):</label>
+                                        <textarea type="text" class="form-control" [(ngModel)]="problemDetails" rows="3"
+                                            placeholder="Enter problemDetails (if any)">
+                                        </textarea>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+                                    <!-- <div class="col-xl-3 mb-3">
+                                        <label class="form-label">Zone: <span class="fa-small fs-6 text-dark">{{
+                                                hospitalIdSelect ? '' : '(Select Hospital First)'}}</span></label>
+                                        <select class="form-select" [(ngModel)]="zoneNameSelect"
+                                            (change)="loadZoneHeadsZoneWiseAndHospitalWise()">
+                                            <option *ngFor="let u of zoneNamesGlobal" [ngValue]="u.zoneName">
+                                                {{ u.zoneName }}
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-xl-3 mb-3">
+                                        <label class="form-label">Zonal Head: <span class="fa-small fs-6 text-dark">{{
+                                                zoneNameSelect ? '' : '(Select Zone First)'}}</span></label>
+                                        <select class="form-select" [(ngModel)]="zoneHeadSelect">
+
+                                            <option *ngFor="let zh of zoneHeads" [ngValue]="zh.zoneHeadId">
+                                                {{ zh.zoneHeadName }}
+                                            </option>
+                                        </select>
+
+                                    </div> -->
+
+                                    <div class="col-xl-3 mb-3">
+                                        <label class="form-label">Grievance Date: </label>
+                                        <input type="date" class="form-control" [(ngModel)]="grievanceDate"
+                                            (change)="checkPreviousDate(grievanceDate)">
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 mb-3 border-top">
+                                    <div class="d-flex justify-content-end mx-3 mt-3 mb-2">
+                                        <button class="btn btn-info mx-2" type="button" (click)="onHandleSubmit()">
+                                            Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-group mb-3 mt-3">
+                            <button class="btn btn-outline-primary" [class.active]="selectedStatus === 'Open'"
+                                (click)="onStatusSwitch('Open')">
+                                Active
+                                <span *ngIf="statusCounts?.Open > 0"
+                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-info">
+                                    {{ statusCounts.Open }}
+                                </span>
+
+                            </button>
+
+                            <button class="btn btn-outline-primary" [class.active]="selectedStatus === 'Approval'"
+                                (click)="onStatusSwitch('Approval')">
+                                Approvals
+                                <span *ngIf="statusCounts?.Approval > 0"
+                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning">
+                                    {{ statusCounts.Approval }}
+                                </span>
+
+                            </button>
+
+                            <!-- <button class="btn btn-outline-primary" [class.active]="selectedStatus === 'Rejected'"
+                                (click)="onStatusSwitch('Rejected')">
+                                Rejected
+                                <span *ngIf="statusCounts?.Rejected > 0"
+                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    {{ statusCounts.Rejected }}
+                                </span>
+
+                            </button>
+
+                            <button class="btn btn-outline-primary" [class.active]="selectedStatus === 'Close'"
+                                (click)="onStatusSwitch('Close')">
+                                Closed
+                                <span *ngIf="statusCounts?.Close > 0"
+                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    {{ statusCounts.Close }}
+                                </span>
+                                
+                            </button> -->
+
+                            <button class="btn btn-outline-primary" [class.active]="selectedStatus === 'Default'"
+                                (click)="onStatusSwitch('Default')">
+                                All
+                                <span *ngIf="statusCounts?.Default > 0"
+                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-secondary">
+                                    {{ statusCounts.Default }}
+                                </span>
+
+                            </button>
+                        </div>
+
+                        <div class="card mt-3 mb-3">
+                            <div class="card-body">
+                                <!-- <div class=" mx-2 mb-2">
+                                    <div class="row">
+                                        <div class="col-xl-12 mb-2 text-end">
+                                            <button class="btn-success btn mt-2" (click)="exportToExcel()"
+                                                [disabled]="!filteredDevicesList.length">
+                                                Export
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div> -->
+                                <div class="table-responsive">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="d-flex align-items-center">
+                                            <label class="me-2 mb-0" for="Entries"></label>
+                                            <select class="form-select w-auto" [(ngModel)]="limit" name="Entries">
+                                                <option *ngFor="let n of [5,10,20,50,100]" [value]="n">{{n}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <!-- <span class="input-group-text input-group-text-sm"><i class="fa fa-search"></i>
+                                            <input type="text" class="form-control-sm mx-2" placeholder="Search..."
+                                                (input)="updateFilter($event)" />
+                                        </span> -->
+                                    </div>
+
+                                    <div style="overflow-x: auto; width: 1600px;">
+
+                                        <ngx-datatable class="table table-striped bootstrap text-center"
+                                            [rows]="filteredGrievanceList" [columnMode]="'force'" [headerHeight]="50"
+                                            [footerHeight]="50" [rowHeight]="'auto'" [limit]="limit">
+
+                                            <ngx-datatable-column name="Sl" [width]="50" headerClass="text-center"
+                                                cellClass="text-center">
+                                                <ng-template let-row="row" let-rowIndex="rowIndex"
+                                                    ngx-datatable-cell-template>
+                                                    {{ rowIndex + 1 }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+
+                                            <ngx-datatable-column name="Ticket Id" prop="grievanceId"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+                                            <ngx-datatable-column name="District" prop="districtName"
+                                            headerClass="text-center"
+                                            cellClass="text-center"></ngx-datatable-column>
+
+
+                                            <ngx-datatable-column name="Hospital" prop="hospitalName"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+                                            <!-- <ngx-datatable-column name="Device Type" prop="deviceType"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column> -->
+
+                                            <ngx-datatable-column name="Device Name" prop="deviceTypeName"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+                                            <ngx-datatable-column name="Barcode" prop="barcode"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+                                            <ngx-datatable-column name="Title" prop="grievanceTitle"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+                                            <ngx-datatable-column name="Comments" prop="problemDetails"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+                                            <ngx-datatable-column name="Date" headerClass="text-center"
+                                                cellClass="text-center">
+                                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                                    {{ row.grievanceDate | date:'dd-MM-yyyy' }}
+                                                </ng-template>
+                                            </ngx-datatable-column>
+
+                                            <!-- <ngx-datatable-column *ngIf="selectedStatus === 'Default'"
+                                             name="Assign" headerClass="text-center"
+                                                cellClass="text-center">
+                                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                                    <span [ngClass]="{
+                                                        'text-warning': row.assignedStatus === 'Pending',
+                                                        'text-success': row.assignedStatus === 'Assigned'
+                                                        }">
+                                                        <i *ngIf="row.assignedStatus === 'Pending'"
+                                                            class="fas fa-hourglass-half text-warning me-1"
+                                                            title="Waiting"></i>
+                                                        <i *ngIf="row.assignedStatus === 'Assigned'"
+                                                            class="fas fa-user-check text-success me-1"
+                                                            title="Assigned"></i>
+                                                        {{ row.assignedStatus }}
+                                                    </span>
+                                                </ng-template>
+                                            </ngx-datatable-column> -->
+
+
+                                            <ngx-datatable-column *ngIf="selectedStatus === 'Rejected'
+                                             || selectedStatus === 'Default'
+                                             || selectedStatus === 'Close'" name="Approval Status"
+                                                headerClass="text-center" cellClass="text-center">
+                                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                                    <span [ngClass]="{
+                                                            'text-warning': row.approveStatus === 'Pending',
+                                                            'text-success': row.approveStatus === 'Approved',
+                                                            'text-danger': row.approveStatus === 'Rejected'
+                                                        }">
+
+                                                        <!-- Pending -->
+                                                        <i *ngIf="row.approveStatus === 'Pending'"
+                                                            class="fas fa-clock text-warning me-1"
+                                                            title="Waiting for Approval"></i>
+
+                                                        <!-- Approved -->
+                                                        <i *ngIf="row.approveStatus === 'Approved'"
+                                                            class="fas fa-check-circle text-success me-1"
+                                                            title="Approved"></i>
+
+                                                        <!-- Rejected -->
+                                                        <i *ngIf="row.approveStatus === 'Rejected'"
+                                                            class="fas fa-times-circle text-danger me-1"
+                                                            title="Rejected"></i>
+
+                                                        {{ row.approveStatus }}
+                                                    </span>
+                                                </ng-template>
+                                            </ngx-datatable-column>
+
+                                            <ngx-datatable-column *ngIf="selectedStatus === 'Rejected'
+                                             || selectedStatus === 'Default'
+                                             || selectedStatus === 'Close'" name="Approve Remarks"
+                                                prop="approveRemarks" headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+
+                                            <!-- <ngx-datatable-column name="Zone" prop="zoneName" headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column>
+
+                                            <ngx-datatable-column name="Head" prop="zoneHeadName"
+                                                headerClass="text-center"
+                                                cellClass="text-center"></ngx-datatable-column> -->
+
+                                            <ngx-datatable-column name="Ticket Status" headerClass="text-center"
+                                                cellClass="text-center">
+                                                <ng-template let-row="row" ngx-datatable-cell-template>
+                                                    <span [ngClass]="{
+                                                        'text-secondary fw-bolder': row.grievanceStatus === 'Open',
+                                                        'text-primary fw-bolder': row.grievanceStatus === 'InProcess',
+                                                        'text-warning font-weight-bold': row.grievanceStatus === 'Approval',
+                                                        'text-success font-weight-bold': row.grievanceStatus === 'Assigned'
+                                                         || row.grievanceStatus === 'ReAssign'
+                                                         || row.grievanceStatus === 'Close'
+                                                      }">
+
+                                                        <!-- Open -->
+                                                        <i *ngIf="row.grievanceStatus === 'Open'"
+                                                            class="fas fa-hourglass-half text-warning me-1"
+                                                            title="Ticket is active. Zonal Assignment pending.">
+                                                        </i>
+
+                                                        <!-- InProcess -->
+                                                        <i *ngIf="row.grievanceStatus === 'InProcess'"
+                                                            class="fas fa-hourglass-half text-info me-1"
+                                                            title="Ticket is in Process. Member Assignment pending.">
+                                                        </i>
+
+                                                        <!-- Approval -->
+                                                        <i *ngIf="row.grievanceStatus === 'Approval'"
+                                                            class="fas fa-clock text-warning me-1"
+                                                            title="Waiting for your Stuffs approval.">
+                                                        </i>
+
+                                                        <!-- Assigned -->
+                                                        <i *ngIf="row.grievanceStatus === 'Assigned'"
+                                                            class="fas fa-user-check text-success me-1"
+                                                            title="Assigned to a member.">
+                                                        </i>
+
+                                                        <!-- Re-Assigned -->
+                                                        <i *ngIf="row.grievanceStatus === 'ReAssign'"
+                                                            class="fas fa-user-edit text-success me-1"
+                                                            title="Rejected and it is open again.">
+                                                        </i>
+
+                                                        <!-- Closed -->
+                                                        <i *ngIf="row.grievanceStatus === 'Close'"
+                                                            class="fas fa-check-circle text-success me-1"
+                                                            title="Grievance has been closed.">
+                                                        </i>
+
+                                                        {{ row.grievanceStatus }}
+                                                    </span>
+                                                </ng-template>
+                                            </ngx-datatable-column>
+
+
+
+                                            <ngx-datatable-column
+                                                *ngIf="selectedStatus === 'Open' || selectedStatus === 'Approval'"
+                                                name="Actions" [sortable]="false" [width]="150"
+                                                headerClass="text-center" cellClass="text-center p-3">
+                                                <ng-template let-row="row" ngx-datatable-cell-template>
+
+                                                    <i *ngIf="selectedStatus === 'Open'"
+                                                        class="fa-regular fa-pen-to-square mx-2 pointer"
+                                                        style="color:#12057c;font-size:20px;"
+                                                        data-bs-target="#grievanceModal" data-bs-toggle="modal"
+                                                        title="Edit" (click)="handleOnRowEditClick(row.id)"></i>
+
+                                                    <!-- <i class="fa-solid fa-trash mx-2 pointer" *ngIf="canDelete()"
+                                                        style="color:#ba0505;font-size:15px;" title="Delete"
+                                                        (click)="handleOnRowDelete(row.userId)"></i>  (click)="handleOnRowEditClick(row.userId)"-->
+
+                                                    <span style=" cursor: pointer;" (click)="openApprovalModal(row)"
+                                                        *ngIf="selectedStatus === 'Approval'"
+                                                        class="fs-4 p-2 bg-success bg-opacity-50 text-white rounded">
+                                                        <i *ngIf="row.approveStatus === 'Pending'"
+                                                            class="fas fa-clock mx-1"
+                                                            style="color: #ffffff; font-size: 15px;"></i>
+                                                        Approve
+                                                    </span>
+
+                                                </ng-template>
+                                            </ngx-datatable-column>
+
+                                        </ngx-datatable>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="grievanceModal" tabindex="-1" aria-labelledby="grievanceModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-3 text-center" id="grievanceModalLabel">Edit</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h4 class="text-start fs-2 mb-2 mt-0 text-secondary">Ticket : {{ grievanceModalObj.grievanceTicketId }}</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-xl-3 mb-3">
+                                <label class="form-label">Hospital</label>
+                                <input type="text" class="form-control" readonly="true"
+                                    [(ngModel)]="grievanceModalObj.hospitalName">
+                            </div>
+
+                            <div class="col-xl-3 mb-3">
+                                <label class="form-label">Department</label>
+                                <input type="text" class="form-control" readonly="true"
+                                    [(ngModel)]="grievanceModalObj.departmentName">
+                            </div>
+
+                            <div class="col-xl-6 mb-3">
+                                <label class="form-label">Device: </label>
+                                <ng-select [items]="devices" [(ngModel)]="grievanceModalObj.deviceSelect"
+                                    [multiple]="true" class="w-100">
+                                    <ng-template ng-header-tmp>
+                                        <div class="ng-select-header row fw-bold px-2 border-bottom border-dark">
+                                            <div class="col-5 border-end border-dark">Name</div>
+                                            <div class="col-3 border-end border-dark">Barcode</div>
+                                            <div class="col-4">Make Name</div>
+                                        </div>
+                                    </ng-template>
+
+                                    <ng-template ng-option-tmp let-item="item">
+                                        <div class="row px-2 border-bottom border-secondary">
+                                            <div class="col-5 border-end border-secondary">{{ item.deviceName }}
+                                            </div>
+                                            <div class="col-3 border-end border-secondary">{{ item.barcode }}</div>
+                                            <div class="col-4">{{ item.makeName }}</div>
+                                        </div>
+                                    </ng-template>
+
+                                    <ng-template ng-label-tmp let-item="item">
+                                        {{ item.deviceName }} — {{ item.barcode }}
+                                    </ng-template>
+                                </ng-select>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-6 mb-3">
+                                <label class="form-label">Grievance Title: </label>
+                                <input type="text" class="form-control" [(ngModel)]="grievanceModalObj.grievanceTitle">
+                            </div>
+
+                            <div class="col-xl-6 mb-3">
+                                <label class="form-label">Problem Details (if any):</label>
+                                <textarea type="text" class="form-control"
+                                    [(ngModel)]="grievanceModalObj.problemDetails" rows="4">
+                                </textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xl-3 mb-3">
+                                <label class="form-label">Grievance Date: </label>
+                                <input type="date" class="form-control"
+                                    [(ngModel)]="grievanceModalObj.grievanceDate"
+                                    (change)="checkPreviousDate(grievanceModalObj.grievanceDate)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-info" (click)="handleOnUpdate()">Update</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Approval Modal -->
+<!-- <div *ngIf="showApprovalModal" class="custom-modal-overlay">
+    <div class="custom-modal-content custom-modal-md">
+        <h5 class="mb-3 text-start fs-3">Ticket: {{ selectedRow.grievanceId }}</h5>
+        <hr>
+        <label for="remarks" class="form-label">Remarks</label>
+        <textarea [(ngModel)]="approvalRemarks" class="form-control mb-3" rows="3"
+            placeholder="Enter Approval Or Reject remarks..."></textarea>
+
+        <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-success px-3" (click)="submitApproval('Approved')">✔ Approve</button>
+            <button class="btn btn-danger px-3" (click)="submitApproval('Rejected')">✖ Reject</button>
+        </div>
+    </div>
+</div> -->
+
+<div *ngIf="showApprovalModal" class="custom-modal-overlay" tabindex="0">
+    <div class="custom-modal-content custom-modal-md animate-fade-in">
+        <!-- Close Button -->
+        <button class="close-btn" (click)="closeModal()">×</button>
+
+        <!-- Title -->
+        <h5 class="mb-3 text-start fs-3">Ticket: <strong>{{ selectedRow.grievanceId }}</strong></h5>
+        <hr>
+        <!-- Remarks -->
+        <label for="remarks" class="form-label">Remarks</label>
+        <textarea [(ngModel)]="approvalRemarks" class="form-control mb-3" rows="3"
+            placeholder="Enter your remarks..."></textarea>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-success px-3" (click)="submitApproval('Approved')">✔ Approve</button>
+            <button class="btn btn-danger px-3" (click)="submitApproval('Rejected')">✖ Reject</button>
+        </div>
+    </div>
+</div>
